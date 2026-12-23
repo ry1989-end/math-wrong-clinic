@@ -1,0 +1,21 @@
+{
+  "name": "五上数学 · 错题诊断专攻（73道原题）",
+  "short_name": "数学错题诊",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff5f5",
+  "theme_color": "#e11d48",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="数学错题诊" />
+  <meta name="theme-color" content="#fff5f5" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <title>五上数学 · 错题诊断专攻（人教2026秋大纲 · 73道原题）</title>
+  <style>:root {
+  --bg-1: #fff5f5;
+  --bg-2: #fef2f2;
+  --surface: #ffffff;
+  --soft: #fafaf9;
+  --ink: #1e293b;
+  --muted: #64748b;
+  --brand: #e11d48;
+  --brand-dark: #be123c;
+  --brand-soft: #ffe4e6;
+  --amber: #d97706;
+  --amber-soft: #fef3c7;
+  --ok: #16a34a;
+  --ok-soft: #dcfce7;
+  --blue: #2563eb;
+  --blue-soft: #dbeafe;
+  --border: #fecdd3;
+  --border-n: #e2e8f0;
+  --shadow: 0 12px 28px rgba(136, 19, 55, 0.08);
+  --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+  --radius: 22px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 8% 6%, #ffffff 0%, transparent 45%),
+              radial-gradient(circle at 92% 8%, #ffe4e6 0%, transparent 40%),
+              linear-gradient(160deg, var(--bg-1) 0%, #fffbeb 100%);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.13s ease, box-shadow 0.13s ease, background-color 0.13s ease, border-color 0.13s ease;
+}
+button:active { transform: scale(0.97); }
+button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+.shell {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: calc(16px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left));
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba(255,255,255,0.96);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-weight: 900;
+  font-size: 15px;
+  box-shadow: var(--shadow-sm);
+}
+
+.brand-tag {
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.nav-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1.5px solid var(--border-n);
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: var(--shadow-sm);
+}
+.chip-btn.on {
+  background: var(--brand);
+  color: #fff;
+  border-color: var(--brand);
+}
+
+.view { display: none; }
+.view.active { display: block; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border-n);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+}
+
+.hero-card {
+  background: linear-gradient(135deg, #ffffff 0%, #fff1f2 100%);
+  border-color: var(--border);
+}
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.hero-card h1 { margin: 0 0 6px; font-size: 24px; font-weight: 900; }
+.hero-card p { margin: 0; font-size: 14.5px; color: var(--muted); line-height: 1.6; max-width: 620px; }
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.stat-box {
+  background: #fff;
+  border: 1.5px solid var(--border-n);
+  border-radius: 16px;
+  padding: 12px 10px;
+  text-align: center;
+}
+.stat-num { font-size: 24px; font-weight: 900; line-height: 1.2; }
+.stat-lbl { font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 3px; }
+.stat-box.red .stat-num { color: var(--brand); }
+.stat-box.amber .stat-num { color: var(--amber); }
+.stat-box.green .stat-num { color: var(--ok); }
+
+/* TOP 3 Weakness Cards */
+.top3-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+.top3-card {
+  text-align: left;
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  box-shadow: var(--shadow-sm);
+}
+.top3-card:hover { border-color: var(--brand); transform: translateY(-2px); }
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 900;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+  width: fit-content;
+}
+.top3-title { font-size: 16px; font-weight: 900; color: var(--ink); }
+.top3-meta { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+
+/* Syllabus 7-Unit Map */
+.unit-block {
+  border: 1.5px solid var(--border-n);
+  border-radius: 18px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  background: var(--soft);
+}
+.unit-block.clean { background: #f0fdf4; border-color: #bbf7d0; }
+.unit-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.unit-title { font-size: 16.5px; font-weight: 900; }
+.unit-pill {
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--border-n);
+}
+.unit-pill.hot { background: var(--brand-soft); color: var(--brand-dark); border-color: var(--border); }
+.unit-pill.ok { background: var(--ok-soft); color: #166534; border-color: #86efac; }
+
+.bar-track {
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 10px 0;
+  display: flex;
+}
+.bar-ok { background: var(--ok); height: 100%; }
+.bar-mid { background: #f59e0b; height: 100%; }
+.bar-todo { background: var(--brand); height: 100%; }
+
+.weak-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.weak-item {
+  background: #fff;
+  border: 1.5px solid var(--border-n);
+  border-radius: 14px;
+  padding: 11px 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+.weak-item:hover { border-color: var(--brand); }
+.weak-name { font-size: 14.5px; font-weight: 900; color: var(--ink); }
+.weak-sub { font-size: 12px; color: var(--muted); margin-top: 2px; font-weight: 700; }
+.weak-go {
+  flex-shrink: 0;
+  font-size: 12.5px;
+  font-weight: 900;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+}
+
+/* Practice Arena */
+.p-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.dots-bar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.q-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 900;
+  background: #f1f5f9;
+  color: var(--muted);
+  border: 1.5px solid var(--border-n);
+}
+.q-dot.cur { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-dark); }
+.q-dot.ok { background: var(--ok-soft); border-color: #86efac; color: #166534; }
+.q-dot.bad { background: var(--brand-soft); border-color: #fda4af; color: var(--brand-dark); }
+
+.q-meta-row {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.tag-pill {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #334155;
+}
+.tag-pill.unit { background: var(--blue-soft); color: #1d4ed8; }
+.tag-pill.err { background: var(--amber-soft); color: #92400e; }
+.tag-pill.st-0 { background: var(--brand-soft); color: var(--brand-dark); }
+.tag-pill.st-1 { background: var(--amber-soft); color: #b45309; }
+.tag-pill.st-2 { background: var(--ok-soft); color: #166534; }
+
+.q-stem {
+  font-size: 17.5px;
+  font-weight: 800;
+  line-height: 1.75;
+  color: var(--ink);
+  white-space: pre-line;
+  margin-bottom: 14px;
+}
+
+.q-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 14px;
+  font-weight: 700;
+  background: #fff;
+}
+.q-tbl th, .q-tbl td {
+  border: 1.5px solid #cbd5e1;
+  padding: 7px 10px;
+  text-align: center;
+}
+.q-tbl th { background: #f1f5f9; color: var(--ink); }
+
+.q-diagram {
+  margin: 12px 0 16px;
+  padding: 12px;
+  background: #fff;
+  border: 1.5px solid var(--border-n);
+  border-radius: 16px;
+  text-align: center;
+}
+.q-svg { max-width: 100%; height: auto; max-height: 220px; }
+.q-img { max-width: 100%; height: auto; max-height: 220px; border-radius: 10px; display: block; margin: 0 auto; }
+.q-img-stack { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+
+.opt-list { display: grid; gap: 10px; margin-bottom: 14px; }
+.opt-btn {
+  text-align: left;
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 16px;
+  border-radius: 15px;
+  background: var(--soft);
+  border: 2px solid var(--border-n);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+.opt-btn:hover { border-color: var(--brand); }
+.opt-btn.picked { background: var(--blue-soft); border-color: var(--blue); color: #1e3a8a; }
+.opt-btn.ok { background: var(--ok-soft); border-color: var(--ok); color: #14532d; }
+.opt-btn.bad { background: var(--brand-soft); border-color: var(--brand); color: #881337; }
+
+.judge-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.cmp-list { display: grid; gap: 10px; margin-bottom: 14px; }
+.cmp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: var(--soft);
+  border: 1.5px solid var(--border-n);
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 800;
+}
+.cmp-btns { display: flex; gap: 6px; }
+.cmp-btn {
+  width: 44px;
+  height: 40px;
+  border-radius: 11px;
+  background: #fff;
+  border: 2px solid var(--border-n);
+  font-size: 18px;
+  font-weight: 900;
+}
+.cmp-btn.picked { background: var(--blue); border-color: var(--blue); color: #fff; }
+.cmp-btn.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+.cmp-btn.bad { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+.fill-list { display: grid; gap: 12px; margin-bottom: 12px; }
+.fill-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: var(--soft);
+  border: 1.5px solid var(--border-n);
+  border-radius: 14px;
+}
+.fill-lbl { font-size: 14.5px; font-weight: 800; color: var(--ink); min-width: 150px; }
+.fill-inp {
+  flex: 1;
+  min-width: 150px;
+  height: 44px;
+  padding: 6px 12px;
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid #94a3b8;
+  border-radius: 11px;
+  outline: none;
+  font-family: inherit;
+}
+.fill-inp:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.14); }
+.fill-inp.ok { border-color: var(--ok); color: #166534; background: #f0fdf4; }
+.fill-inp.bad { border-color: var(--brand); color: #9f1239; background: #fff1f2; }
+
+.sym-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+.sym-btn {
+  min-width: 36px;
+  height: 34px;
+  padding: 0 9px;
+  border-radius: 9px;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--ink);
+}
+.sym-btn:hover { border-color: var(--brand); color: var(--brand); }
+
+.fb-box {
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-top: 14px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  display: none;
+}
+.fb-box.show { display: block; }
+.fb-box.ok { background: var(--ok-soft); border: 1.5px solid #86efac; color: #14532d; }
+.fb-box.bad { background: var(--brand-soft); border: 1.5px solid #fda4af; color: #881337; }
+.tip-strip {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  font-weight: 800;
+  font-size: 13.5px;
+}
+
+.btn-primary, .btn-ok, .btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 900;
+}
+.btn-primary { background: var(--brand); color: #fff; box-shadow: 0 8px 18px rgba(225, 29, 72, 0.24); }
+.btn-ok { background: var(--ok); color: #fff; box-shadow: 0 8px 18px rgba(22, 163, 74, 0.22); }
+.btn-ghost { background: #fff; border: 2px solid var(--border-n); color: var(--ink); }
+
+/* Bank list */
+.filter-row {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.flt-btn {
+  min-height: 34px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  background: var(--soft);
+  border: 1.5px solid var(--border-n);
+  color: var(--muted);
+}
+.flt-btn.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+.bank-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 15px;
+  background: var(--soft);
+  border: 1.5px solid var(--border-n);
+  margin-bottom: 9px;
+  text-align: left;
+  width: 100%;
+}
+.bank-item:hover { border-color: var(--brand); }
+.bank-stem { font-size: 14px; font-weight: 800; color: var(--ink); line-height: 1.45; }
+.bank-sub { font-size: 12px; color: var(--muted); margin-top: 3px; font-weight: 700; }
+
+@media (max-width: 640px) {
+  .stat-row { grid-template-columns: repeat(2, 1fr); }
+  .q-stem { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand-pill" id="btnBrand" style="cursor:pointer;">
+        <span>🩺 五上数学 · 错题诊断专攻</span>
+        <span class="brand-tag">人教2026秋大纲 · 73原题</span>
+      </div>
+      <div class="nav-pills">
+        <button class="chip-btn on" id="navDiag" type="button">📊 薄弱点诊断</button>
+        <button class="chip-btn" id="navBank" type="button">📋 73题总库与家长台</button>
+      </div>
+    </header>
+
+    <!-- 1. 薄弱点诊断首页 -->
+    <section id="viewDiag" class="view active">
+      <div class="card hero-card">
+        <div class="hero-top">
+          <div>
+            <h1>五年级上册数学 · 薄弱点诊断报告</h1>
+            <p>全部 <strong>73 道真实错题原题</strong>（100% 忠实原题，不乱改题，全部经 Python 验算），对照<strong>人教版 2026 秋新版五上 7 大单元大纲</strong>自动归类。每题累计独立做对 2 次即正式“消灭”！</p>
+          </div>
+          <button class="btn-primary" id="btnQuickSprint" type="button">🔥 5题短局专攻最薄弱点</button>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-box"><div class="stat-num" id="stTotal">73</div><div class="stat-lbl">收录真实原题</div></div>
+          <div class="stat-box red"><div class="stat-num" id="stTodo">73</div><div class="stat-lbl">🔴 待攻克 (0/2)</div></div>
+          <div class="stat-box amber"><div class="stat-num" id="stMid">0</div><div class="stat-lbl">🟡 待巩固 (1/2)</div></div>
+          <div class="stat-box green"><div class="stat-num" id="stDone">0</div><div class="stat-lbl">🟢 已消灭 (2/2)</div></div>
+        </div>
+
+        <h3 style="margin:6px 0 10px; font-size:15.5px; color:var(--brand-dark);">🚨 当前最需优先攻克 TOP 3 薄弱点（随刷题动态更新）</h3>
+        <div class="top3-grid" id="top3Grid"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <h2 style="margin:0; font-size:19px;">📚 人教版 2026 秋五上 7 大单元大纲对照</h2>
+          <span style="font-size:12.5px; color:var(--muted); font-weight:700;">绿=已消灭 · 黄=待巩固 · 红=待攻克</span>
+        </div>
+        <div id="syllabusList"></div>
+      </div>
+    </section>
+
+    <!-- 2. 原题刷题台 -->
+    <section id="viewPlay" class="view">
+      <div class="card">
+        <div class="p-head">
+          <div>
+            <div style="font-size:12.5px; font-weight:800; color:var(--brand-dark);" id="playSub">专项巩固</div>
+            <h2 style="margin:2px 0 0; font-size:19px;" id="playTitle">5 题短局专攻</h2>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="chip-btn" id="btnParentPeek" type="button">👀 家长看答案：关</button>
+            <button class="chip-btn" id="btnPlayBack" type="button">← 返回诊断报告</button>
+          </div>
+        </div>
+
+        <div class="dots-bar" id="dotsBar"></div>
+
+        <div id="questionStage">
+          <div class="q-meta-row" id="qMeta"></div>
+          <div class="q-stem" id="qStem"></div>
+          <div class="q-diagram" id="qDiagram" style="display:none;"></div>
+          <div id="qInputArea"></div>
+          <div class="sym-bar" id="symBar" style="display:none;"></div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:12px;">
+            <button class="btn-primary" id="btnSubmit" type="button">✅ 提交检查</button>
+            <button class="btn-ghost" id="btnPrevQ" type="button">← 上一题</button>
+            <button class="btn-ok" id="btnNextQ" type="button">下一题 →</button>
+            <button class="chip-btn" id="btnMasterNow" type="button" style="display:none; color:var(--ok);">⭐ 已彻底吃透（标绿）</button>
+          </div>
+
+          <div class="fb-box" id="fbBox"></div>
+        </div>
+
+        <div id="sprintSummary" style="display:none; text-align:center; padding:18px 8px;">
+          <div style="font-size:44px; margin-bottom:6px;">🏆</div>
+          <h2 style="margin:0 0 8px; font-size:23px;" id="sumTitle">本局完成！</h2>
+          <p style="margin:0 0 18px; font-size:15px; color:var(--muted);" id="sumText"></p>
+          <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+            <button class="btn-primary" id="btnMoreSprint" type="button">🔥 再来 5 题短局</button>
+            <button class="btn-ok" id="btnSumBack" type="button">📊 看诊断图谱变化</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 73题总库与家长台 -->
+    <section id="viewBank" class="view">
+      <div class="card">
+        <h2 style="margin:0 0 8px; font-size:20px;">👨‍👩‍👧 家长薄弱点诊断小结与复习建议</h2>
+        <div style="font-size:14px; line-height:1.75; color:#334155; background:#fffbeb; border:1.5px solid #fde68a; border-radius:14px; padding:12px 16px; margin-bottom:14px;">
+          <div><strong>① 第一优先级（占 33% · 24 题）</strong>：<strong>第二单元 小数乘法</strong>——尤其「分段计费与省钱方案」（9 题）和「倍比/评委均分/单位换算」（9 题），建议每天刷 1 局 5 题，重点圈关键词（如“不足1km按1km”“找回”“a=0”）。</div>
+          <div><strong>② 第二优先级（占 25% · 18 题）</strong>：<strong>第五单元 用字母表示数和数量关系</strong>——「逆向倍比列式」和「漏写括号（同类题连错 2 次！）」最集中，做题先圈“谁是 1 倍量”。</div>
+          <div><strong>③ 第三优先级（占 21% · 15 题）</strong>：<strong>第三单元 小数除法</strong>——「进一/去尾法、水费逆推、10月31天」（9 题）与「商的规律、余数还原小数点、循环小数」（6 题）。</div>
+          <div><strong>④ 几何专项（占 22% · 16 题）</strong>：<strong>第六单元 多边形的面积</strong>（14 题：等底等高转化、公式逆求先 ×2、平移拼合小路/台阶）与 <strong>第四单元 图形的运动</strong>（2 题：12:30 到 3:00 转 75°、旋转中心与夹角）。</div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
+          <button class="chip-btn" id="btnExport" type="button">📤 导出刷题进度</button>
+          <button class="chip-btn" id="btnImport" type="button">📂 恢复刷题进度</button>
+          <input type="file" id="fileImport" accept=".json,application/json" style="display:none;" />
+          <button class="chip-btn" id="btnReset" type="button" style="color:var(--brand);">🗑️ 重置全部进度</button>
+        </div>
+
+        <h3 style="margin:0 0 10px; font-size:16.5px;">📋 全部 73 道原题索引（点任意一题直接刷）</h3>
+        <div class="filter-row" id="bankStatusFilter"></div>
+        <div class="filter-row" id="bankUnitFilter"></div>
+        <div id="bankList"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>window.__MATH_QS__ = [{"id":"p1_01","src":"错题集1 · 第1题","unit":"u5","weak":"w_alg_rev","errTag":"逆向倍比易写反","type":"choice","stem":"已知甲数是 x，比乙数的 6 倍多 1，下面选项中，用含有字母的式子表示乙数正确的是（　）。","options":["A. (x + 1) ÷ 6","B. 6x + 1","C. (x - 1) ÷ 6","D. 6(x + 1)"],"ans":2,"exp":"甲数 = 乙数 × 6 + 1，反过来求乙数：先把甲数减去多出的 1，得到乙数的 6 倍（x - 1），再除以 6，即 **(x - 1) ÷ 6**，选 C。","tip":"口诀：顺求用乘加，逆求先减多再除以倍，括号千万不能漏！"},{"id":"p1_02","src":"错题集1 · 第2题","unit":"u5","weak":"w_alg_rev","errTag":"重叠线段易加错","type":"choice","svg":"p1_q02","stem":"看线段图，下面所列方程中【错误】的是（　）。","options":["A. 22 + 36 = 48 + x","B. 22 + 36 + x = 48","C. 22 + 36 - x = 48","D. 22 - x = 48 - 36"],"ans":1,"exp":"左边长 22，右边长 36，中间重叠部分长 x，整条线段总长 48。\n• C（22 + 36 - x = 48）：两段相加减去重叠一次，正确；\n• A（22 + 36 = 48 + x）：C 移项得到，正确；\n• D（22 - x = 48 - 36）：左边独有部分 = 总长 - 右段，正确；\n• **B（22 + 36 + x = 48）**：重叠部分不但没减反而又加了一次，**错误**！故选 B。","tip":"口诀：两段拼一起重叠算了两次，只能减 x 不能加 x，所以 22+36+x=48 是错的！"},{"id":"p1_03","src":"错题集1 · 第3题","unit":"u5","weak":"w_alg_rev","errTag":"相邻奇数差2误作1","type":"choice","stem":"在单数 a 后面的两个连续单数分别是（　）。","options":["A. a + 1，a + 2","B. a + 1，a + 3","C. a + 2，a + 4","D. a - 2，a - 4"],"ans":2,"exp":"相邻两个单数（奇数）相差 2（例如 3、5、7）。所以单数 a 后面的两个连续单数分别是 **a + 2** 和 **a + 4**，选 C。","tip":"口诀：连续自然数差 1，连续单数/双数都差 2！"},{"id":"p1_04","src":"错题集1 · 第4题","unit":"u5","weak":"w_alg_rev","errTag":"漏加新能源车本身","type":"choice","stem":"某住宅区共有 a 辆新能源汽车，燃油车的数量比新能源汽车的 4 倍少 b 辆，这两种车一共有（　）辆。","options":["A. 5a - b","B. 4a - b","C. 4a + b","D. a - 4b"],"ans":0,"exp":"燃油车数量为 4a - b 辆；问的是「这两种车一共有多少辆」，还要加上新能源汽车的 a 辆：a + (4a - b) = **5a - b**（辆），选 A。","tip":"口诀：看清问“燃油车”还是“两种车一共”，别忘加上原来的 1 倍 a！"},{"id":"p1_05","src":"错题集1 · 第5题","unit":"u5","weak":"w_alg_val","errTag":"看图漏数总份数","type":"fill","svg":"p1_q05","stem":"看图填空：\n（1）买两本练习本和一支钢笔一共需要 ____ 元。\n（2）红球有 x 个，绿球是红球的 4 倍，红球和绿球一共 ____ 个。","blanks":[{"label":"（1）一共需要（元）","ans":["2a+6","6+2a","2×a+6","a×2+6","6+2×a","6+a×2"],"placeholder":"填含字母的式子","mode":"expr"},{"label":"（2）红球和绿球一共（个）","ans":["5x","5×x","x×5","x+4x","4x+x"],"placeholder":"填最简含字母式","mode":"expr"}],"exp":"（1）两本练习本 2a 元 + 一支钢笔 6 元 = **2a + 6** 元。\n（2）红球 x 个，绿球 4x 个，合起来是 x + 4x = **5x** 个。","tip":"口诀：1 份 + 4 份 = 5 份，合起来写 5x，不要只写绿球的 4x！"},{"id":"p1_06","src":"错题集1 · 第6题","unit":"u5","weak":"w_alg_val","errTag":"周长面积公式混淆","type":"fill","svg":"p1_q06","stem":"如图中长方形的长是 a cm，宽是 3 cm，它的周长是 ____ cm，面积是 ____ cm²。","blanks":[{"label":"周长（cm）","ans":["2a+6","6+2a","2(a+3)","2(3+a)","(a+3)×2","(3+a)×2","2×(a+3)","2×(3+a)"],"placeholder":"填含字母的式子","mode":"expr"},{"label":"面积（cm²）","ans":["3a","3×a","a×3"],"placeholder":"填含字母的式子","mode":"expr"}],"exp":"长方形周长 = (长 + 宽) × 2 = (a + 3) × 2 = **2a + 6**（或 2(a+3)）cm；面积 = 长 × 宽 = **3a** cm²。","tip":"口诀：周长是绕一圈 2(长+宽)，面积是铺满面 长×宽；数字写在字母前！"},{"id":"p1_07","src":"错题集1 · 第7题","unit":"u5","weak":"w_alg_val","errTag":"运算顺序漏加括号","type":"fill","stem":"用含有字母的式子表示下面的数的关系：\n（1）x 与 y 的积乘 3 的结果是 ____ 。\n（2）x 的 6 倍减去 3.6 的差是 ____ 。\n（3）m 的 7.8 倍与 n 的和的 9 倍是 ____ 。\n（4）x 与 6 的和的一半是 ____ 。\n（5）a 与 b 的 8 倍的和是 ____ 。","blanks":[{"label":"（1）x与y的积乘3","ans":["3xy","3yx","3×x×y","x×y×3"],"placeholder":"填含字母的式子","mode":"expr"},{"label":"（2）x的6倍减3.6","ans":["6x-3.6","6×x-3.6"],"placeholder":"填含字母的式子","mode":"expr"},{"label":"（3）m的7.8倍与n的和的9倍","ans":["9(7.8m+n)","9(n+7.8m)","(7.8m+n)×9","(n+7.8m)×9","9×(7.8m+n)","9×(n+7.8m)","70.2m+9n","9n+70.2m"],"placeholder":"填含字母的式子","mode":"expr"},{"label":"（4）x与6的和的一半","ans":["(x+6)÷2","(6+x)÷2","0.5(x+6)","0.5(6+x)","0.5x+3","3+0.5x","(x+6)×0.5","0.5×(x+6)"],"placeholder":"填含字母的式子","mode":"expr"},{"label":"（5）a与b的8倍的和","ans":["a+8b","8b+a","a+8×b","8×b+a"],"placeholder":"填含字母的式子","mode":"expr"}],"exp":"（1）x×y×3 简写为 **3xy**。\n（2）**6x - 3.6**。\n（3）先算“m的7.8倍与n的和”即 (7.8m + n)，再整体乘 9：**9(7.8m + n)**。\n（4）先算“x与6的和”再除以 2：**（x + 6）÷ 2**。\n（5）先算“b的8倍”即 8b，再与 a 相加：**a + 8b**。","tip":"口诀：读到“……的和的几倍/一半”，一定要把“和”先用括号罩起来！"},{"id":"p1_08","src":"错题集1 · 第8题","unit":"u5","weak":"w_alg_val","errTag":"看图找等量关系","type":"fill","svg":"p1_q08","stem":"看图列式计算：把 250 g 面粉平均装成 8 小袋，每小袋重 z g，每小袋重多少克？（填方程和 z 的值）","blanks":[{"label":"等量关系式（方程）","ans":["8z=250","250=8z","8×z=250","z×8=250","250=8×z","250÷8=z","z=250÷8","250÷z=8","8=250÷z"],"placeholder":"填方程，如 3x=12","mode":"expr"},{"label":"每小袋 z =","ans":["31.25"],"placeholder":"填数字","mode":"num"}],"exp":"由图可知 8 袋共 250 g，列式 **8z = 250**（或 250 ÷ 8），解得 z = 250 ÷ 8 = **31.25**（g）。","tip":"口诀：先数清小袋有 8 袋，再列 每袋重量 × 袋数 = 总重量。"},{"id":"p1_09","src":"错题集1 · 第9题","unit":"u5","weak":"w_alg_rev","errTag":"逆向少10要反加10","type":"fill","stem":"果园里有苹果树 x 棵，比梨树的 2 倍少 10 棵，果园里有梨树 ____ 棵。","blanks":[{"label":"梨树棵数","ans":["(x+10)÷2","(10+x)÷2","0.5(x+10)","0.5(10+x)","0.5x+5","5+0.5x","x÷2+5"],"placeholder":"填含字母的式子","mode":"expr"}],"exp":"苹果树 = 梨树 × 2 - 10，所以 梨树 × 2 = x + 10，梨树 = **(x + 10) ÷ 2** 棵。","tip":"口诀：看到“比梨树少 10 棵”，补回这 10 棵才是梨树的整 2 倍，所以先加 10 再除以 2！"},{"id":"p1_10","src":"错题集1 · 第10题","unit":"u5","weak":"w_alg_rev","errTag":"和第9题正反混淆","type":"fill","stem":"果园里有梨树 x 棵，苹果树的棵数比梨树的 2 倍多 10 棵，果园里有苹果树 ____ 棵。","blanks":[{"label":"苹果树棵数","ans":["2x+10","10+2x","2×x+10","10+2×x"],"placeholder":"填含字母的式子","mode":"expr"}],"exp":"已知标准量梨树是 x 棵，顺着求苹果树：梨树的 2 倍再加 10，即 **2x + 10** 棵。（注意和第 9 题对比：第 9 题是逆求，本题是顺求！）","tip":"口诀：谁是已知“1 倍量”就顺着算；求“1 倍量”才倒着除！"},{"id":"p1_11","src":"错题集1 · 第11题","unit":"u5","weak":"w_alg_val","errTag":"字母式实际意义理解","type":"choice","stem":"一辆汽车平均每小时行驶 a km，上午行驶 3 小时，下午行驶 4.5 小时。那么 (4.5 - 3)a 和 (4.5 + 3)a 分别表示什么？（　）","options":["A. 下午比上午多行驶的路程；全天一共行驶的路程","B. 上午比下午多行驶的路程；全天一共行驶的路程","C. 下午比上午多行驶的时间；全天一共行驶的时间","D. 下午行驶的路程；上午行驶的路程"],"ans":0,"exp":"(4.5 - 3) 是下午比上午多行驶的时间，再乘速度 a，表示**下午比上午多行驶的路程**；(4.5 + 3) 是全天总时间，再乘速度 a，表示**这一天一共行驶的路程**，选 A。","tip":"口诀：时间差 × 速度 = 路程差；时间和 × 速度 = 总路程。"},{"id":"p1_12","src":"错题集1 · 第12题","unit":"u5","weak":"w_alg_val","errTag":"赛跑用时少反而快","type":"choice","stem":"小明、小军、小刚参加校运动会百米赛跑，小明用了 x 秒，小军比小明多用了 0.2 秒，小刚比小明少用了 0.2 秒，（　）是冠军。","options":["A. 小明","B. 小军","C. 小刚","D. 无法确定"],"ans":2,"exp":"三人用时分别是：小明 x 秒、小军 (x + 0.2) 秒、小刚 (x - 0.2) 秒。同样跑 100 米，用时越少跑得越快，小刚用时最少，所以 **小刚** 是冠军，选 C。","tip":"口诀：赛跑比速度，时间越短跑得越快，千万别选数字最大的！"},{"id":"p1_13","src":"错题集1 · 第13题","unit":"u5","weak":"w_alg_val","errTag":"式子意义看清总价与找零","type":"choice","stem":"妈妈买了 20 kg 水果，每千克 y 元，支付 80 元，那么 80 - 20y 表示（　）。","options":["A. 买 20 kg 水果一共花去的钱","B. 买完水果后应找回的钱","C. 每千克水果便宜了多少钱","D. 还需要再补交的钱"],"ans":1,"exp":"20y 表示买 20 kg 水果的总价，付给收银员 80 元，80 - 20y 表示**应找回的钱**，选 B。","tip":"口诀：付出的钱 - 花掉的总价 = 找回的钱。"},{"id":"p1_14","src":"错题集1 · 第14题","unit":"u5","weak":"w_alg_val","errTag":"路程速度时间公式","type":"fill","stem":"高山滑雪赛道全长 s km，运动员每小时滑行 v km，滑完全程需 ____ 小时。","blanks":[{"label":"所需时间（小时）","ans":["s÷v"],"placeholder":"填含字母的式子","mode":"expr"}],"exp":"时间 = 路程 ÷ 速度 = **s ÷ v**（小时）。","tip":"口诀：路程 = 速度 × 时间，求时间就用 路程 ÷ 速度（别写反成 v÷s）。"},{"id":"p1_15","src":"错题集1 · 第15题","unit":"u2","weak":"w_fee","errTag":"峰谷两套阶梯分别算","type":"fill","stem":"为鼓励广大居民错峰用电，供电局特推出峰谷用电措施，具体方案如下表：\n<table class='q-tbl'><tr><th>用电量</th><th>峰电价</th><th>谷电价</th></tr><tr><td>不超过 50 千瓦时的部分</td><td>0.57 元/千瓦时</td><td>0.29 元/千瓦时</td></tr><tr><td>超过 50 千瓦时但不超过 200 千瓦时的部分</td><td>0.61 元/千瓦时</td><td>0.32 元/千瓦时</td></tr><tr><td>超过 200 千瓦时的部分</td><td>0.67 元/千瓦时</td><td>0.39 元/千瓦时</td></tr></table>\n（峰电与谷电分别按各自用电量分段计费）小明家 6 月份峰电用电量为 48 千瓦时，谷电用电量为 192 千瓦时，小明家这个月应付电费多少元？","blanks":[{"label":"应付电费（元）","ans":["87.3","87.30"],"placeholder":"填数字","mode":"num"}],"exp":"分峰电、谷电两笔算：\n① 峰电 48 千瓦时 ≤ 50：48 × 0.57 = 27.36（元）。\n② 谷电 192 千瓦时分两段：前 50 千瓦时 = 50 × 0.29 = 14.5（元）；超出部分 (192 - 50) = 142 千瓦时，142 × 0.32 = 45.44（元），谷电共 14.5 + 45.44 = 59.94（元）。\n③ 合计：27.36 + 59.94 = **87.3**（元）。","tip":"口诀：阶梯计费绝不能拿 192 直接乘 0.32，必须把前 50 度和超出的 142 度拆开算！"},{"id":"p1_16","src":"错题集1 · 第16题","unit":"u2","weak":"w_fee","errTag":"漏算混合拼团最省方案","type":"fill","stem":"学校组织五年级学生去游乐场，门票价格如下：\n<table class='q-tbl'><tr><td>成人票每张 20 元</td><td>学生票半价（10 元）</td><td>团体票 12.5 元（20 人及以上为团体）</td></tr></table>\n一共有 8 名教师和 135 名学生参加活动。按最省钱的方案购买门票，一共需要多少元？","blanks":[{"label":"最省钱方案总花费（元）","ans":["1480"],"placeholder":"填数字","mode":"num"}],"exp":"比较三种方案：\n① 各自买个人票：8 × 20 + 135 × 10 = 160 + 1350 = 1510（元）。\n② 全买团体票：(8 + 135) × 12.5 = 143 × 12.5 = 1787.5（元）。\n③ **混合拼团（最省钱）**：8 名教师 + 12 名学生凑满 20 人买团体票（20 × 12.5 = 250 元），其余 135 - 12 = 123 名学生买半价票（123 × 10 = 1230 元），共 250 + 1230 = **1480**（元）！","tip":"口诀：成人票(20) > 团体票(12.5) > 学生票(10) 时，用最少学生帮老师凑满 20 人买团体票最省钱！"},{"id":"p1_17","src":"错题集1 · 第17题","unit":"u2","weak":"w_app","errTag":"多条件信息提取与年总费漏乘12","type":"fill","stem":"张阿姨把她的燃油小轿车的相关信息记录如下：\n<table class='q-tbl'><tr><td>① 一年的保险费大约 3120 元</td></tr><tr><td>② 一年的停车费大约 1820 元</td></tr><tr><td>③ 一年的维修保养费大约 2160 元</td></tr><tr><td>④ 每千米大约耗油 0.08 L</td></tr><tr><td>⑤ 平均每月大约行驶 1000 km</td></tr></table>\n（1）按照每升汽油 8.03 元的价格计算，张阿姨平均每月加油需要多少元？\n（2）张阿姨的这辆车每年的总花费大约为多少元？","blanks":[{"label":"（1）每月加油费（元）","ans":["642.4","642.40"],"placeholder":"填数字","mode":"num"},{"label":"（2）每年总花费（元）","ans":["14808.8","14808.80"],"placeholder":"填数字","mode":"num"}],"exp":"（1）每月耗油：0.08 × 1000 = 80（L），每月油费：80 × 8.03 = **642.4**（元）。\n（2）全年油费：642.4 × 12 = 7708.8（元）；固定三项：3120 + 1820 + 2160 = 7100（元）；全年总花费：7100 + 7708.8 = **14808.8**（元）。","tip":"口诀：注意“每月油费”算“每年总花费”时必须先 × 12，再加三项年费！"},{"id":"p1_18","src":"错题集1 · 第18题","unit":"u2","weak":"w_rule","errTag":"竖式局部积对应面积块","type":"choice","svg":"p1_q18","stem":"计算 1.2 × 1.3 时，淘淘采用竖式计算，楠楠则用画图的方式表达自己的想法。观察思考，竖式中箭头所指的“36”这一步计算的是图中（　）的面积。","options":["A. ① + ②","B. ① + ③","C. ③ + ④","D. ② + ④"],"ans":2,"exp":"竖式中“36”实际是 0.3 × 1.2 = 0.36，也就是宽 0.3、长 (1 + 0.2) 的底部横条，由 **③（0.3×1）+ ④（0.3×0.2）** 组成，选 C。","tip":"口诀：竖式第一行是下面乘数的十分位 0.3 去乘整个 1.2，对应图形底下一整条 ③+④！"},{"id":"p1_19","src":"错题集1 · 第19题","unit":"u2","weak":"w_rule","errTag":"积相等时因数大小反过来","type":"choice","stem":"已知 a × 0.99 = b × 1.02 = c × 0.78（a、b、c 都大于 0），则 a、b、c 的大小关系是（　）。","options":["A. b < c < a","B. b < a < c","C. c < a < b","D. a < c < b"],"ans":1,"exp":"三个乘法算式的积相等（可设积都为 1）。乘的数越大，字母本身就越小！因为 1.02 > 0.99 > 0.78，所以反过来 **b < a < c**，选 B。","tip":"口诀：乘法等式比字母，“谁的搭档大，谁就反而小”！"},{"id":"p1_20","src":"错题集1 · 第20题","unit":"u2","weak":"w_fee","errTag":"进一法与最后求找回易漏","type":"fill","stem":"某市出租车计费方法如下：不超过 3 km 收费 11 元；超过 3 km 的部分，每千米收费 2.2 元（不足 1 km 按 1 km 算）。李老师乘坐出租车从家到学校的路程为 8.2 km，付给出租车司机 30 元，应找回 ____ 元。","blanks":[{"label":"应找回（元）","ans":["5.8","5.80"],"placeholder":"填数字","mode":"num"}],"exp":"① 8.2 km 不足 1 km 按 1 km 算，记为 **9 km**。\n② 车费 = 11 + (9 - 3) × 2.2 = 11 + 13.2 = 24.2（元）。\n③ 问的是“应找回”：30 - 24.2 = **5.8**（元）。","tip":"口诀：8.2 km 进一成 9 km；算完 24.2 元别急着填，看清最后问的是“应找回”！"},{"id":"p2_01","src":"错题集2 · 第1题","unit":"u3","weak":"w_div_rem","errTag":"自然数和必为整数反推","type":"choice","stem":"小华在计算一道求七个自然数的平均数（按“四舍五入”法保留两位小数）的题目时，将得数最后一位算错了，他的错误答案是 21.83，正确的答案应是（　）。","options":["A. 21.85","B. 21.86","C. 21.84","D. 21.82"],"ans":1,"exp":"只有最后一位（百分位）错了，说明正确平均数在 21.80 ~ 21.89 之间。7 个自然数的总和一定是整数：\n21.80 × 7 = 152.6，21.89 × 7 = 153.23，之间的唯一整数是 **153**！\n所以正确平均数 = 153 ÷ 7 ≈ 21.857... ≈ **21.86**，选 B。","tip":"口诀：自然数的和一定是整数！用范围乘 7 夹出唯一整数和 153，再除以 7 即可秒解。"},{"id":"p2_02","src":"错题集2 · 第2题","unit":"u3","weak":"w_div_rem","errTag":"小数除法余数忘记还原小数点","type":"choice","stem":"4.9 ÷ 0.3 的商是 16，那么余数是（　）。","options":["A. 1","B. 0.1","C. 0.01","D. 0"],"ans":1,"exp":"用“余数 = 被除数 - 商 × 除数”验算最稳：4.9 - 16 × 0.3 = 4.9 - 4.8 = **0.1**，选 B。","tip":"口诀：小数除法求余数，商扩大不变，余数必须跟着原被除数缩回小数点！用 被除数 - 商×除数 验算最保险。"},{"id":"p2_03","src":"错题集2 · 第3题","unit":"u2","weak":"w_rule","errTag":"积与因数的大小规律","type":"choice","stem":"a、b 都是大于 0 的数，如果 b × a < b，那么 a 一定（　）。","options":["A. 等于 1","B. 大于 1","C. 小于 1","D. 小于 b"],"ans":2,"exp":"一个大于 0 的数乘一个小于 1 的数，积比原来的数小。因为 b × a < b，所以 a 一定 **小于 1**，选 C。","tip":"口诀：正数乘小于 1 的数变小，乘大于 1 的数变大。"},{"id":"p2_04","src":"错题集2 · 第4题","unit":"u2","weak":"w_rule","errTag":"估算往大估极限验证","type":"judge","stem":"判断：一种彩带每米 5.5□ 元，买 7.□8 米（□ 代表同一个数字），带 44.8 元够。","ans":true,"exp":"把 □ 取最大数字 9 来算极限花费：5.59 × 7.98 = **44.6082**（元）< 44.8 元（或者粗估 5.6 × 8 = 44.8 元，实际比 5.6 和 8 都小，一定小于 44.8 元）。所以带 44.8 元一定够，说法 **正确（✓）**。","tip":"口诀：判断“带钱够不够”，往大了估（5.6×8=44.8）都够，那实际一定够！"},{"id":"p2_05","src":"错题集2 · 第5题","unit":"u2","weak":"w_rule","errTag":"漏考虑 a=0 的经典陷阱","type":"judge","stem":"判断：a × 1.25 一定大于 a × 0.95。","ans":false,"exp":"题目没有说 a > 0！如果 **a = 0**，那么 0 × 1.25 = 0，0 × 0.95 = 0，两边相等，并不大于。所以说法 **错误（✗）**。","tip":"口诀：判断题里看到字母比大小且没写“a > 0”，第一时间拿 a = 0 试一试！"},{"id":"p2_06","src":"错题集2 · 第6题","unit":"u3","weak":"w_div_rem","errTag":"0乘任何数与商不变规律","type":"compare","stem":"在 ○ 里填上“>”“<”或“=”：","items":[{"exprL":"2.52 × 1.01","exprR":"2.52","ans":">"},{"exprL":"0 × 1000","exprR":"0.1 × 0.01","ans":"<"},{"exprL":"0.45 ÷ 0.87","exprR":"0.45","ans":">"},{"exprL":"3.48 ÷ 0.05","exprR":"34.8 ÷ 0.5","ans":"="}],"exp":"（1）1.01 > 1，乘大于 1 的数变大 → **>**。\n（2）0 × 1000 = 0，0.1 × 0.01 = 0.001，0 < 0.001 → **<**（别被 1000 骗了！）。\n（3）除以小于 1 的数（0.87）商变大 → **>**。\n（4）被除数和除数同时乘 10，商不变 → **=**。","tip":"口诀：0 乘再大的数也是 0；乘大于1变大、除小于1也变大！"},{"id":"p2_07","src":"错题集2 · 第7题","unit":"u3","weak":"w_div_app","errTag":"分段调价差额反求吨数","type":"fill","stem":"某市居民每月每户用水缴费标准由原来的 1.90 元/吨调整为如下表所示：\n<table class='q-tbl'><tr><th>用水量</th><th>20 t 及以下</th><th>20 t 以上的部分</th></tr><tr><td>新收费标准</td><td>2.30 元/吨</td><td>3.45 元/吨</td></tr></table>\n如果按新的收费标准，李老师家今年 5 月份的水费比原来多缴 23.5 元，李老师家这个月的用水量是多少吨？","blanks":[{"label":"本月用水量（吨）","ans":["30"],"placeholder":"填数字","mode":"num"}],"exp":"按每吨涨价差额分段倒推：\n① 20 t 以内每吨涨：2.30 - 1.90 = 0.40（元），前 20 t 最多多缴 20 × 0.40 = 8（元）。\n② 实际多缴 23.5 元 > 8 元，说明超过 20 t，超出部分多缴：23.5 - 8 = 15.5（元）。\n③ 20 t 以上每吨涨：3.45 - 1.90 = 1.55（元），超出吨数：15.5 ÷ 1.55 = 10（吨）。\n④ 总用水量：20 + 10 = **30**（吨）。","tip":"口诀：用“每吨多缴的差价”分段算！先扣前 20 吨多缴的 8 元，剩下差额除以高段差价 1.55 元。"},{"id":"p2_08","src":"错题集2 · 第8题","unit":"u3","weak":"w_div_app","errTag":"叠放问题别忘了底座高","type":"fill","svg":"p2_q08","stem":"如图，两摞相同规格的羽毛球整齐地摆放在桌面上（左摞 4 个高 16.5 cm，右摞 6 个高 21.5 cm），像这样的 10 个羽毛球叠放在桌面上有多高？（单位：cm）","blanks":[{"label":"10个羽毛球总高（cm）","ans":["31.5"],"placeholder":"填数字","mode":"num"}],"exp":"① 仔细数图：左摞有 4 个（16.5 cm），右摞有 6 个（21.5 cm），多了 6 - 4 = 2 个球，高度多了 21.5 - 16.5 = 5（cm）。\n② 每多叠 1 个增加：5 ÷ 2 = 2.5（cm）。\n③ 10 个比 6 个再多 4 个，总高 = 21.5 + 4 × 2.5 = **31.5**（cm）。（或单个球高 16.5 - 3×2.5 = 9 cm，9 + 9×2.5 = 31.5 cm）","tip":"口诀：叠放问题先用“高差 ÷ 个数差”算出每多 1 个露出的高度，直接往后推最不容易错！"},{"id":"p2_09","src":"错题集2 · 第9题","unit":"u2","weak":"w_app","errTag":"总分减4人总分求极值","type":"fill","stem":"在一次校园歌手大赛中，五位评委给陆飞的平均分是 9.28 分，去掉一个最高分，其余四位评委的平均分为 9.13 分，去掉一个最低分，其余四位评委的平均分是 9.85 分，最高分与最低分分别是多少？","blanks":[{"label":"最高分（分）","ans":["9.88"],"placeholder":"填数字","mode":"num"},{"label":"最低分（分）","ans":["7","7.0","7.00"],"placeholder":"填数字","mode":"num"}],"exp":"① 5 位评委总分：9.28 × 5 = 46.4（分）。\n② 去掉最高分后 4 人总分：9.13 × 4 = 36.52（分）→ 最高分 = 46.4 - 36.52 = **9.88**（分）。\n③ 去掉最低分后 4 人总分：9.85 × 4 = 39.4（分）→ 最低分 = 46.4 - 39.4 = **7**（分）。","tip":"口诀：平均数问题先求“总分”！5人总分 - 其余4人总分 = 去掉的那个人。"},{"id":"p2_10","src":"错题集2 · 第10题","unit":"u6","weak":"w_geo_comp","errTag":"台阶平移拉直漏加底部1m","type":"fill","svg":"p2_q10","stem":"某大型商城举办开业庆典活动，要在商城门口的台阶上铺上宽度为 0.5 m 的红地毯（如图：台阶总高 0.8 m，台阶水平长 2.5 m，最下端平地延伸 1 m），至少需要多少平方米的红地毯？","blanks":[{"label":"红地毯面积（平方米）","ans":["2.15"],"placeholder":"填数字","mode":"num"}],"exp":"把每级台阶的竖直面平移到最左侧，总长就是 **0.8 m**；把每级台阶的水平面平移到底部，总长就是 **2.5 + 1 = 3.5 m**。\n红地毯拉直后的总长 = 0.8 + 2.5 + 1 = 4.3（m），面积 = 4.3 × 0.5 = **2.15**（平方米）。","tip":"口诀：台阶地毯用“平移法”拉直：总长 = 总高 + 总水平长（别漏掉平地多出的 1 m！）再乘宽。"},{"id":"p2_11","src":"错题集2 · 第11题","unit":"u6","weak":"w_geo_trans","errTag":"平行线间等高图形面积换算","type":"choice","svg":"p2_q11","stem":"如图，两条平行线之间有四个图形（①长方形底 4 cm，②平行四边形底 2 cm，③三角形底 8 cm，④梯形上底 2 cm、下底 6 cm），下面关于图形面积关系的说法正确的是（　）。","options":["A. 图③的面积比图④小","B. 图①的面积比图④大","C. 图①③④的面积都相等","D. 图③的面积是图②的 4 倍"],"ans":2,"exp":"平行线间的高 h 全部相等：\n① 长方形 = 4h；② 平行四边形 = 2h；③ 三角形 = 8h ÷ 2 = 4h；④ 梯形 = (2 + 6)h ÷ 2 = 4h。\n可见 ① = ③ = ④ = 4h，且 ③ 是 ② 的 2 倍（不是 4 倍），选 C。","tip":"口诀：平行线间高相同，三角形底除以 2、梯形取上下底平均数，直接比“等效底”！"},{"id":"p2_12","src":"错题集2 · 第12题","unit":"u6","weak":"w_geo_trans","errTag":"面积相等时底和高反比关系","type":"judge","stem":"判断：甲、乙两个三角形，甲的底是乙的 2 倍，如果两个三角形的面积相等，那么甲的这条底所对应的高是乙的这条底所对应的高的一半。","ans":true,"exp":"面积 = 底 × 高 ÷ 2。面积相等说明“底 × 高”相等：甲的底扩大到 2 倍，对应的高必须缩小到一半，乘积才不变。说法 **正确（✓）**。","tip":"口诀：面积不变，底和高“你乘 2，我除 2”互相抵消！"},{"id":"p2_13","src":"错题集2 · 第13题","unit":"u6","weak":"w_geo_trans","errTag":"图形分割性质","type":"judge","stem":"判断：任意一个梯形都可以剪成一个平行四边形和一个三角形。","ans":true,"exp":"从梯形上底的一个顶点出发，画一条平行于另一条腰的线段到底边，就能把任意梯形恰好分成 1 个平行四边形和 1 个三角形。说法 **正确（✓）**。","tip":"口诀：过梯形上底顶点画腰的平行线，永远能拆出“1 个平行四边形 + 1 个三角形”。"},{"id":"p2_14","src":"错题集2 · 第14题","unit":"u6","weak":"w_geo_trans","errTag":"等底等高不等于完全一样","type":"judge","stem":"判断：两个等底等高的三角形，一定能拼成一个平行四边形。","ans":false,"exp":"必须两个**完全一样**（形状大小都相同）的三角形才能一定拼成平行四边形；仅仅“等底等高”形状可能完全不同（比如一个直角三角形和一个钝角三角形），拼不成！说法 **错误（✗）**。","tip":"口诀：高频必考坑！能拼成平行四边形的条件是“完全一样”，不是“等底等高”或“面积相等”！"},{"id":"p2_15","src":"错题集2 · 第15题","unit":"u6","weak":"w_geo_trans","errTag":"三角形面积逆求底忘乘2","type":"fill","svg":"p2_q15","stem":"观察下面这组图形（图①梯形下底 7 cm、高 4 cm，沿右腰中点旋转拼成图③的大三角形），图③的面积是 20 cm²，图③中阴影三角形的底是 ____ cm。","blanks":[{"label":"阴影三角形的底（cm）","ans":["3"],"placeholder":"填数字","mode":"num"}],"exp":"图③大三角形的高与原梯形相同，为 4 cm。\n大三角形的总底 = 面积 × 2 ÷ 高 = 20 × 2 ÷ 4 = 10（cm）。\n阴影三角形的底（即旋转下来的原梯形上底）= 10 - 7 = **3**（cm）。","tip":"口诀：已知三角形面积求底或高，第一步永远先 × 2！"},{"id":"p2_16","src":"错题集2 · 第16题","unit":"u6","weak":"w_geo_trans","errTag":"底高同扩2倍面积扩4倍","type":"fill","stem":"一个三角形的面积是 10 m²，如果把它的底和高分别扩大到原来的 2 倍，这个大三角形的面积是 ____ m²。","blanks":[{"label":"大三角形面积（m²）","ans":["40"],"placeholder":"填数字","mode":"num"}],"exp":"底扩大 2 倍、高扩大 2 倍，面积扩大 2 × 2 = 4 倍：10 × 4 = **40**（m²）。","tip":"口诀：底扩 2 倍、高扩 2 倍，面积不是扩 2 倍，是扩 2×2 = 4 倍！"},{"id":"p2_17","src":"错题集2 · 第17题","unit":"u6","weak":"w_geo_trans","errTag":"正方形内最大三角形占一半","type":"fill","stem":"在一个面积是 36 cm² 的正方形里剪一个最大的三角形，这个三角形的面积是 ____ cm²。","blanks":[{"label":"最大三角形面积（cm²）","ans":["18"],"placeholder":"填数字","mode":"num"}],"exp":"正方形里最大的三角形与正方形等底等高，面积恰好是正方形的一半：36 ÷ 2 = **18**（cm²）。","tip":"口诀：长方形/正方形/平行四边形里剪最大三角形，面积永远是一半！"},{"id":"p2_18","src":"错题集2 · 第18题","unit":"u6","weak":"w_geo_trans","errTag":"等腰直角三角形两条直角边相等","type":"fill","stem":"一个等腰直角三角形的一条直角边是 8 dm，它的面积是 ____ dm²。","blanks":[{"label":"三角形面积（dm²）","ans":["32"],"placeholder":"填数字","mode":"num"}],"exp":"等腰直角三角形的两条直角边相等，都是 8 dm（互为底和高），面积 = 8 × 8 ÷ 2 = **32**（dm²）。","tip":"口诀：等腰直角三角形，一条直角边当底、另一条同样长的直角边当高，别忘了 ÷ 2！"},{"id":"p2_19","src":"错题集2 · 第19题","unit":"u6","weak":"w_geo_trans","errTag":"梯形面积公式逆求高与上下底","type":"fill","stem":"一条大坝的横截面是梯形，这条大坝横截面的上底和下底之和是 200 m，面积是 4500 m²，高是 ____ m。已知上底的长度是高的 1.6 倍，下底是 ____ m。","blanks":[{"label":"梯形的高（m）","ans":["45"],"placeholder":"填数字","mode":"num"},{"label":"梯形的下底（m）","ans":["128"],"placeholder":"填数字","mode":"num"}],"exp":"① 高 = 面积 × 2 ÷ (上底 + 下底) = 4500 × 2 ÷ 200 = **45**（m）。\n② 上底 = 45 × 1.6 = 72（m），下底 = 200 - 72 = **128**（m）。","tip":"口诀：梯形已知面积求高，一样先 × 2，再除以“上底+下底的和”！"},{"id":"p2_20","src":"错题集2 · 第20题","unit":"u6","weak":"w_geo_trans","errTag":"平行四边形面积不要除以2","type":"fill","stem":"一个三角形的底是 a m，高是 b m，与它等底等高的平行四边形的面积是 ____ m²。","blanks":[{"label":"平行四边形面积（m²）","ans":["ab","ba","a×b","b×a"],"placeholder":"填含字母的式子","mode":"expr"}],"exp":"与三角形等底等高的平行四边形，底是 a m、高是 b m，面积直接 = 底 × 高 = **ab**（m²）。","tip":"口诀：看清最后问的是平行四边形（ab）还是三角形（ab÷2）！"},{"id":"p3_01","src":"错题集3 · 第1题","unit":"u2","weak":"w_app","errTag":"小数乘法进位计算失误","type":"fill","stem":"2014 年我国航天发射次数为 16 次，经过十年的跨越式发展，2024 年我国航天发射次数已达到 2014 年的 4.25 倍，2024 年我国航天发射次数是 ____ 次。","blanks":[{"label":"2024年发射次数（次）","ans":["68"],"placeholder":"填数字","mode":"num"}],"exp":"16 × 4.25 = 4 × (4 × 4.25) = 4 × 17 = **68**（次）。","tip":"口诀：看到 16 × 4.25，把 16 拆成 4 × 4，先算 4 × 4.25 = 17，口算又快又准！"},{"id":"p3_02","src":"错题集3 · 第2题","unit":"u2","weak":"w_app","errTag":"求身高差漏减自己身高","type":"fill","stem":"明明的身高是 1.2 m，一名篮球运动员的身高大约是明明身高的 1.9 倍。如果明明站在凳子上想要达到这名运动员的身高高度，那么凳子的高度大约是 ____ m。","blanks":[{"label":"凳子高度（m）","ans":["1.08"],"placeholder":"填数字","mode":"num"}],"exp":"运动员身高：1.2 × 1.9 = 2.28（m），凳子高度 = 2.28 - 1.2 = **1.08**（m）。（简算：1.2 × (1.9 - 1) = 1.2 × 0.9 = 1.08 m）","tip":"口诀：凳子高度 = 两人身高差 = 1.2 × (1.9 - 1)，不要把运动员身高 2.28 m 直接填上去！"},{"id":"p3_03","src":"错题集3 · 第3题","unit":"u2","weak":"w_app","errTag":"时间60进制与公顷10000进制混淆","type":"fill","stem":"单位换算：\n（1）1.25 时 = ____ 分\n（2）3.07 公顷 = ____ m²","blanks":[{"label":"（1）1.25 时 =（分）","ans":["75"],"placeholder":"填数字","mode":"num"},{"label":"（2）3.07 公顷 =（m²）","ans":["30700"],"placeholder":"填数字","mode":"num"}],"exp":"（1）1 时 = 60 分，1.25 × 60 = **75**（分）。（千万别错写成 125 分！）\n（2）1 公顷 = 10000 m²，3.07 × 10000 = **30700**（m²）。","tip":"口诀：时分进率是 60（不是 100！），1 公顷 = 10000 平方米（小数点向右移 4 位）！"},{"id":"p3_04","src":"错题集3 · 第4题","unit":"u2","weak":"w_rule","errTag":"乘法分配律拆项陷阱","type":"compare","stem":"在 ○ 里填上“>”“<”或“=”：","items":[{"exprL":"1.81 × 1","exprR":"1.81 × 0.99","ans":">"},{"exprL":"36 × 0.12","exprR":"3.6 × 1.2","ans":"="},{"exprL":"0 × 100","exprR":"0.01 × 0.01","ans":"<"},{"exprL":"101 × 10.1","exprR":"100 × 10.1 + 10 × 0.1","ans":">"}],"exp":"（1）1 > 0.99 → **>**。\n（2）36 缩 10 倍、0.12 扩 10 倍，积不变 → **=**。\n（3）0 < 0.0001 → **<**。\n（4）大坑！101 × 10.1 = 100 × 10.1 + **1 × 10.1**（多 10.1），而右边加的是 10 × 0.1 = **1**，10.1 > 1，所以左边更大 → **>**！","tip":"口诀：第 (4) 题是高频坑！101×10.1 拆开是加 10.1，不是加 10×0.1(=1)！"},{"id":"p3_05","src":"错题集3 · 第5题","unit":"u2","weak":"w_fee","errTag":"买赠促销漏加赠送部分","type":"fill","stem":"太平猴魁是中国历史名茶之一。某茶叶店每 0.5 千克太平猴魁售价为 300 元，五一期间，该店对太平猴魁进行促销活动，每购买 0.5 kg 赠送 0.05 kg，李阿姨花 1200 元最多可以购买多少千克的太平猴魁？","blanks":[{"label":"最多共得茶叶（kg）","ans":["2.2","2.20"],"placeholder":"填数字","mode":"num"}],"exp":"① 1200 元能买几份 0.5 kg：1200 ÷ 300 = 4（份）。\n② 每份实得：0.5 + 0.05 = 0.55（kg）。\n③ 一共得到：4 × 0.55 = **2.2**（kg）。","tip":"口诀：“买几送几”先捆绑成一份（300 元 = 0.55 kg），再看总钱能买几份！"},{"id":"p3_06","src":"错题集3 · 第6题","unit":"u2","weak":"w_fee","errTag":"按半小时计费漏算0.5小时","type":"fill","stem":"在一个停车场停车不超过 2 小时需交费 15 元，超过 2 小时，每多停半小时需交费 5 元，不足半小时按半小时算，一辆汽车在离开停车场时交了 30 元，这辆车最多停了几小时？","blanks":[{"label":"最多停了（小时）","ans":["3.5"],"placeholder":"填数字","mode":"num"}],"exp":"① 超出 2 小时多交的钱：30 - 15 = 15（元）。\n② 15 元对应几个半小时：15 ÷ 5 = 3（个半小时）= 1.5 小时。\n③ 最多停车时长：2 + 1.5 = **3.5**（小时）。","tip":"口诀：看清单位是“每半小时 5 元”还是“每小时 5 元”，3 个半小时 = 1.5 小时！"},{"id":"p3_07","src":"错题集3 · 第7题","unit":"u3","weak":"w_div_app","errTag":"求全长忘加地下线本身","type":"fill","stem":"一条地铁线分高架线和地下线两部分，其中地下线的长度是 39.2 km，地下线的长度是高架线的 1.4 倍，这条地铁线全长多少千米？","blanks":[{"label":"地铁线全长（km）","ans":["67.2"],"placeholder":"填数字","mode":"num"}],"exp":"① 已知地下线是高架线的 1.4 倍，求 1 倍量高架线用除法：39.2 ÷ 1.4 = 28（km）。\n② 全长 = 高架线 + 地下线 = 28 + 39.2 = **67.2**（km）。","tip":"口诀：先看清谁是“1 倍量”（高架线未知用除法），算出 28 km 后别忘加上 39.2 km 求全长！"},{"id":"p3_08","src":"错题集3 · 第8题","unit":"u3","weak":"w_div_app","errTag":"隐藏条件：10月有31天","type":"fill","stem":"一个洗车场安装了循环水设备后，3 天共节约了 2.28 m³ 水，照这样计算，这个洗车场 10 月份一共可以节约多少立方米水？","blanks":[{"label":"10月份共节约水（m³）","ans":["23.56"],"placeholder":"填数字","mode":"num"}],"exp":"① 每天节约：2.28 ÷ 3 = 0.76（m³）。\n② 隐藏条件：10 月是大月，有 **31 天**！\n③ 10 月份一共节约：0.76 × 31 = **23.56**（m³）。","tip":"口诀：一三五七八十腊，三十一天永不差！10 月份要乘 31，不能按 30 天算！"},{"id":"p3_09","src":"错题集3 · 第9题","unit":"u3","weak":"w_div_rem","errTag":"乘除混合等式比大小","type":"choice","stem":"a、b、c 都是大于 0 的数，并且 a × 1.6 = b ÷ 1.6 = c，比较 a、b、c 的大小，下列排序正确的是（　）。","options":["A. a > b > c","B. a > c > b","C. b > a > c","D. b > c > a"],"ans":3,"exp":"设等式结果都等于 1.6（最省事的假设法！）：\n则 c = 1.6；a × 1.6 = 1.6 → a = 1；b ÷ 1.6 = 1.6 → b = 2.56。\n所以 **b > c > a**，选 D。","tip":"口诀：乘除混合等式比大小，直接令它们都等于 1（或 1.6），把三个数算出来绝不会错！"},{"id":"p3_10","src":"错题集3 · 第10题","unit":"u2","weak":"w_fee","errTag":"组合规格买齐800g比价","type":"fill","stem":"某超市一种品牌的香油共有三种规格：小瓶 200 g 售价 8.5 元、中瓶 400 g 售价 16 元、大瓶 600 g 售价 24.9 元。要在这家超市买 800 g 这种品牌的香油最少要花 ____ 元。","blanks":[{"label":"最少花费（元）","ans":["32"],"placeholder":"填数字","mode":"num"}],"exp":"先算每 200 g 单价：小瓶 8.5 元、中瓶 8 元、大瓶 8.3 元，中瓶最划算！\n枚举凑 800 g 方案：\n① 2 瓶中瓶（400×2）：16 × 2 = **32**（元）；\n② 1 大 + 1 小（600+200）：24.9 + 8.5 = 33.4（元）；\n③ 4 小瓶：8.5 × 4 = 34（元）。\n最少要花 **32** 元！","tip":"口诀：别以为“大瓶一定最便宜”，先算同重量单价（中瓶 200g 只要 8 元），再凑 800 g！"},{"id":"p3_11","src":"错题集3 · 第11题","unit":"u3","weak":"w_div_app","errTag":"小桶单价漏减25直接除以25","type":"fill","stem":"某小区准备添置垃圾桶，每个大垃圾桶 37.5 元，每个小垃圾桶比大垃圾桶便宜 25 元，买 80 个大垃圾桶的钱可以买 ____ 个小垃圾桶。","blanks":[{"label":"可买小垃圾桶（个）","ans":["240"],"placeholder":"填数字","mode":"num"}],"exp":"① 总钱数：37.5 × 80 = 3000（元）。\n② 小垃圾桶单价：37.5 - 25 = **12.5**（元）。（注意不是 25 元！）\n③ 可买个数：3000 ÷ 12.5 = **240**（个）。","tip":"口诀：看清是“便宜 25 元”（37.5 - 25 = 12.5 元），不是“每个 25 元”！"},{"id":"p3_12","src":"错题集3 · 第12题","unit":"u3","weak":"w_div_rem","errTag":"混循环小数循环节定位","type":"fill","stem":"除法算式 2.29 ÷ 1.1 的商用循环小数表示可简写为 ____ （循环节用括号括起，如 1.2(34)），再把所得的商精确到千分位约是 ____ 。","blanks":[{"label":"循环小数简写（如 1.2(34)）","ans":["2.0(81)","2.08181...","2.08181…","2.0818181...","2.0818181…"],"placeholder":"如 1.2(34)","mode":"expr"},{"label":"精确到千分位","ans":["2.082"],"placeholder":"填数字","mode":"num"}],"exp":"2.29 ÷ 1.1 = 22.9 ÷ 11 = 2.0818181…，循环节是 **81**（写在 8 和 1 上面加点，简记作 **2.0(81)**）。\n精确到千分位看万分位上的 8，满 5 进 1，约是 **2.082**。","tip":"口诀：竖式多除两位看清重复的节是 81（不是 08），精确到千分位要看第 4 位小数！"},{"id":"p3_13","src":"错题集3 · 第13题","unit":"u3","weak":"w_div_rem","errTag":"不同位数近似值比大小","type":"fill","stem":"小数 76.26487 用“四舍五入”法保留两位、三位、四位小数，可得到三个近似值，这三个近似值中最小的是 ____ ，最大的是 ____ 。","blanks":[{"label":"最小的近似值","ans":["76.26"],"placeholder":"填数字","mode":"num"},{"label":"最大的近似值","ans":["76.265"],"placeholder":"填数字","mode":"num"}],"exp":"分别四舍五入：\n• 保留两位小数：76.26487 ≈ **76.26**\n• 保留三位小数：76.26487 ≈ **76.265**\n• 保留四位小数：76.26487 ≈ **76.2649**\n比较大小：76.26 < 76.2649 < 76.265，所以最小 **76.26**，最大 **76.265**。","tip":"口诀：先把三个近似值都写出来，再按从高位到低位逐位比大小（76.265 > 76.2649）！"},{"id":"p4_01","src":"错题集4 · 第1题","unit":"u6","weak":"w_geo_comp","errTag":"三角形菜地面积忘除以2","type":"fill","stem":"有一块三角形的菜地，全部种植了西红柿，菜地的底是 15 m，高是 18 m，平均每平方米可产 5.8 kg 西红柿，这块菜地一共可以收获 ____ kg 西红柿。","blanks":[{"label":"一共收获西红柿（kg）","ans":["783"],"placeholder":"填数字","mode":"num"}],"exp":"① 三角形面积：15 × 18 ÷ 2 = 135（m²）。\n② 总产量：135 × 5.8 = **783**（kg）。","tip":"口诀：先算面积再乘单产，三角形面积千万别忘 ÷ 2！"},{"id":"p4_02","src":"错题集4 · 第2题","unit":"u2","weak":"w_app","errTag":"复名数面积单位进率100","type":"fill","stem":"单位换算：\n（1）260000 m² = ____ 公顷\n（2）13.2 dm² = ____ dm² ____ cm²","blanks":[{"label":"（1）260000 m² =（公顷）","ans":["26"],"placeholder":"填数字","mode":"num"},{"label":"（2）整数部分（dm²）","ans":["13"],"placeholder":"填数字","mode":"num"},{"label":"（2）小数部分换算（cm²）","ans":["20"],"placeholder":"填数字","mode":"num"}],"exp":"（1）1 公顷 = 10000 m²，260000 ÷ 10000 = **26**（公顷）。\n（2）1 dm² = 100 cm²，把 13.2 拆成 13 和 0.2：0.2 × 100 = **20** cm²，所以是 **13 dm² 20 cm²**。（别错填成 2 cm²！）","tip":"口诀：相邻面积单位进率是 100！0.2 dm² 要乘 100 变成 20 cm²，不是 2 cm²！"},{"id":"p4_03","src":"错题集4 · 第3题","unit":"u5","weak":"w_alg_val","errTag":"公式表达、代入与逆求四舍五入","type":"fill","stem":"学生桌椅的标准高度需根据身高确定。有研究表明，学生最适宜的书桌高度大约是学生身高乘 0.43 再加 2，座椅高度大约是学生身高乘 0.25。（单位：cm）\n（1）小明身高 a cm，最适合他的书桌高度是 ____ cm，座椅高度是 ____ cm。\n（2）如果小东的身高是 150 cm，最适合他的书桌高度是 ____ cm。\n（3）某商店有一张高 64 cm 的学生书桌，把它推荐给身高大约是 ____ 厘米的学生最合适（结果保留整数）。","blanks":[{"label":"（1）书桌高度","ans":["0.43a+2","2+0.43a","0.43×a+2","2+0.43×a"],"placeholder":"填含字母的式子","mode":"expr"},{"label":"（1）座椅高度","ans":["0.25a","0.25×a","a×0.25"],"placeholder":"填含字母的式子","mode":"expr"},{"label":"（2）150cm对应书桌高","ans":["66.5"],"placeholder":"填数字","mode":"num"},{"label":"（3）64cm书桌推荐身高","ans":["144"],"placeholder":"保留整数","mode":"num"}],"exp":"（1）书桌：**0.43a + 2**；座椅：**0.25a**。\n（2）代入 a = 150：0.43 × 150 + 2 = 64.5 + 2 = **66.5**（cm）。\n（3）逆求：0.43a + 2 = 64 → 0.43a = 62 → a = 62 ÷ 0.43 ≈ 144.19 ≈ **144**（cm）。","tip":"口诀：代入求值顺着算，已知结果反求身高要先减 2 再除以 0.43！"},{"id":"p4_04","src":"错题集4 · 第4题","unit":"u5","weak":"w_alg_rev","errTag":"三科平均分漏除以3","type":"choice","stem":"一次考试中，楠楠的语文和数学的平均分是 a 分，英语比这两科的平均分多 6 分，楠楠这三科的平均分是（　）分。","options":["A. a + 2","B. a + 3","C. a + 4","D. a + 6"],"ans":0,"exp":"语数总分 = 2a，英语 = a + 6，三科总分 = 3a + 6，除以 3 得三科平均分 = **a + 2**（或移多补少：英语多出的 6 分平均分给 3 科，每科加 6 ÷ 3 = 2 分），选 A。","tip":"口诀：移多补少秒杀！英语多出的 6 分要分给 3 科，6 ÷ 3 = 2，所以平均分是 a + 2！"},{"id":"p4_05","src":"错题集4 · 第5题","unit":"u5","weak":"w_alg_rev","errTag":"乘法分配律漏乘括号里第二项","type":"choice","stem":"淘淘在计算 3(x + 6) 时，错写成了 3x + 6，结果比原来（　）。","options":["A. 少 3","B. 多 3","C. 多 12","D. 少 12"],"ans":3,"exp":"正确展开：3(x + 6) = 3x + 18；错写成 3x + 6，少了 18 - 6 = **12**，即 **少 12**，选 D。","tip":"口诀：去括号时括号外面的 3 必须同时乘 x 和 6！漏乘了 2 个 6，所以少了 12！"},{"id":"p4_06","src":"错题集4 · 第6题","unit":"u6","weak":"w_geo_comp","errTag":"多边形内角和分割规律","type":"fill","svg":"p4_q06","stem":"同学们讨论多边形内角和：\n• 小刚：从一个顶点连对角线，把四边形分成 2 个三角形，180° + 180° = 360°\n• 小红：从内部一点连四个顶点分成 4 个三角形，180° × 4 - 360° = 360°\n• 小花：从一边上一点连另两个顶点分成 3 个三角形，180° × 3 - 180° = 360°\n（1）上面三人的方法，一共有 ____ 人是正确的。\n（2）六边形的内角和是 ____ °。\n（3）若一个多边形的内角和是 1260°，则这个多边形有 ____ 条边。\n（4）按小刚的方法（从一个顶点出发连对角线），多边形分成的三角形个数总比边数少 ____ 。","blanks":[{"label":"（1）方法正确的人数","ans":["3"],"placeholder":"填数字","mode":"num"},{"label":"（2）六边形内角和（°）","ans":["720"],"placeholder":"填数字","mode":"num"},{"label":"（3）1260°是几边形","ans":["9"],"placeholder":"填数字","mode":"num"},{"label":"（4）三角形数比边数少","ans":["2"],"placeholder":"填数字","mode":"num"}],"exp":"（1）小刚（连对角线）、小红（中心点减周角 360°）、小花（边上一点减平角 180°）**3 人全部正确**！\n（2）六边形：180° × (6 - 2) = **720°**。\n（3）1260° ÷ 180° + 2 = 7 + 2 = **9**（条边）。\n（4）总比边数少 **2**，公式：180° × (边数 - **2**)。","tip":"口诀：多边形内角和 = 180° × (边数 - 2)；已知内角和求边数，除以 180° 后别忘 + 2！"},{"id":"p4_07","src":"错题集4 · 第7题","unit":"u4","weak":"w_rot","errTag":"12:30到3:00时针转75°非90°","type":"choice","stem":"下列叙述中，正确的有（　）个。\n① 图形旋转时，它的位置、大小和方向都发生了改变。\n② 钟面上，时针从 12:30 走到 3:00，至少旋转了 90°。\n③ 平行四边形至少有 2 条对称轴。\n④ 轴对称图形中，互相对称的点到对称轴的距离相等。","options":["A. 0","B. 1","C. 2","D. 3"],"ans":1,"exp":"逐条排雷：\n① 错：旋转不改变图形的**大小**和形状。\n② 大坑！错：12:30 时针在 12 和 1 正中间，到 3:00 走了 **2.5 大格**，2.5 × 30° = **75°**（不是 90°！）。\n③ 错：一般平行四边形**不是**轴对称图形（0 条对称轴）。\n④ 对：对应点到对称轴距离相等。\n只有 **1** 个正确，选 B。","tip":"口诀：三大经典坑全在这题——旋转不变大小；一般平行四边形 0 条对称轴；12:30 时针已过 12 半格，到 3:00 只走 75°！"},{"id":"p4_08","src":"错题集4 · 第8题","unit":"u6","weak":"w_geo_comp","errTag":"平移拼合草坪与算单条小路","type":"fill","svg":"p4_q08","stem":"街心公园中有一块长方形的草坪（如图，长 40 m、宽 20 m），草坪上有两条同样宽的平行四边形小路（空白部分），中间三角形草坪的底是 28 m。\n（1）铺草坪的面积是多少平方米？\n（2）每条小路的面积是多少平方米？","blanks":[{"label":"（1）铺草坪面积（m²）","ans":["560"],"placeholder":"填数字","mode":"num"},{"label":"（2）每条小路面积（m²）","ans":["120"],"placeholder":"填数字","mode":"num"}],"exp":"（1）把两条空白小路挤掉（左右草坪向中间平移拼合），铺草坪部分恰好拼成一个长 28 m、宽 20 m 的长方形：28 × 20 = **560**（m²）。\n（2）两条小路总面积 = 40 × 20 - 560 = 240（m²），两条路同样宽，每条小路面积 = 240 ÷ 2 = **120**（m²）。（也可用每条小路底 (40-28)÷2 = 6 m，6 × 20 = 120 m²）","tip":"口诀：小路穿过草坪用“挤掉小路平移法”！草坪直接 28×20，两条路合宽 40-28=12m，每条宽 6m！"},{"id":"p4_09","src":"错题集4 · 第9题","unit":"u4","weak":"w_rot","errTag":"旋转角找对应边夹角","type":"fill","svg":"p4_q09","stem":"图中的白色三角形 ABC（∠B = 41°，∠C = 22°）按逆时针方向旋转得到灰色三角形（旋转后短边 AB 恰好落在边 AC 所在的直线上）。想一想，哪个点是旋转中心？旋转的角度是多少度？","blanks":[{"label":"旋转中心是点（填字母）","ans":["A","点A"],"placeholder":"填顶点字母","mode":"expr"},{"label":"旋转角度（°）","ans":["117"],"placeholder":"填数字","mode":"num"}],"exp":"① 旋转前后始终不动的点是 **点 A**，所以旋转中心是点 A。\n② 旋转后原短边 AB 逆时针转到了原中边 AC 的位置，所以旋转角就是 ∠BAC = 180° - 41° - 22° = **117°**。","tip":"口诀：不动点是旋转中心；旋转角 = 同一条边旋转前后的夹角（本题正好等于 ∠BAC）！"},{"id":"p4_10","src":"错题集4 · 第10题","unit":"u3","weak":"w_div_app","errTag":"买东西用去尾法不能四舍五入","type":"fill","stem":"张老师为学校图书室购买单价 18.5 元的字典，用 100 元可以买几本？","blanks":[{"label":"可以买（本）","ans":["5"],"placeholder":"填整数","mode":"num"}],"exp":"100 ÷ 18.5 ≈ 5.405（本），剩下的钱不够再买 1 本，用**去尾法**，最多可以买 **5** 本。","tip":"口诀：买东西、做衣服、剪绳子，不够一整份一律用“去尾法”！"},{"id":"p4_11","src":"错题集4 · 第11题","unit":"u2","weak":"w_fee","errTag":"消费满额免1小时与进一法结合","type":"fill","stem":"某商场地下停车场收费标准如下：\n① 1 小时以内收费 5 元。\n② 超过 1 小时每小时加收 2.5 元，不足 1 小时按 1 小时计算。\n③ 在本商场消费满 200 元可以免费停车 1 小时。\n（1）王老师在该商场购物花了 212 元，停车 3.2 小时。她需要付多少停车费？\n（2）李叔叔在该商场购物花了 125 元，停车 4.5 小时。他需要付多少停车费？","blanks":[{"label":"（1）王老师应付（元）","ans":["7.5","7.50","10"],"placeholder":"填数字","mode":"num"},{"label":"（2）李叔叔应付（元）","ans":["15","15.0"],"placeholder":"填数字","mode":"num"}],"exp":"（1）王老师消费 212 元 ≥ 200 元，免去第 1 小时费用；3.2 小时按 4 小时算，超出 1 小时的部分为 4 - 1 = 3 小时，3 × 2.5 = **7.5**（元）。（注：若按先扣 1 小时剩 2.2 小时再重算首小时 5 元得 10 元，本系统亦兼容）\n（2）李叔叔消费 125 元 < 200 元，不享免费；4.5 小时按 5 小时算：5 + (5 - 1) × 2.5 = 5 + 10 = **15**（元）。","tip":"口诀：先判消费是否满 200 元，再把不足 1 小时向上取整，最后分段相加！"},{"id":"p4_12","src":"错题集4 · 第12题","unit":"u2","weak":"w_app","errTag":"漏减山脚海拔50m直接用850m","type":"fill","stem":"在山地和丘陵，气温会随海拔升高而降低，一般每升高 100 m，气温下降 0.6 ℃。一座山山顶处的海拔为 850 m，小明在这座山的山脚下（海拔 50 m）测得气温为 16 ℃，此时山顶的气温大约是多少摄氏度？","blanks":[{"label":"山顶气温（℃）","ans":["11.2"],"placeholder":"填数字","mode":"num"}],"exp":"① 先算海拔**升高了**多少：850 - 50 = **800**（m）（别直接拿 850 除以 100！）。\n② 降温：800 ÷ 100 × 0.6 = 4.8（℃）。\n③ 山顶气温：16 - 4.8 = **11.2**（℃）。","tip":"口诀：山脚海拔是 50 m 不是 0 m！一定要先用 850 - 50 算出海拔差！"},{"id":"p4_13","src":"错题集4 · 第13题","unit":"u2","weak":"w_app","errTag":"积的小数位数与四舍五入","type":"fill","stem":"人的嗅觉细胞约有 0.049 亿个，狗的嗅觉细胞个数是人的 45 倍。狗约有多少亿个嗅觉细胞？（得数保留一位小数）","blanks":[{"label":"狗的嗅觉细胞（亿个）","ans":["2.2"],"placeholder":"保留一位小数","mode":"num"}],"exp":"0.049 × 45 = 2.205（亿个），保留一位小数看百分位上的 0，舍去得 **2.2**（亿个）。","tip":"口诀：先算精确积 2.205（三位小数别点错），再按要求看百分位“四舍五入”！"},{"id":"p4_14","src":"错题集4 · 第14题","unit":"u2","weak":"w_fee","errTag":"B超市买1箱送2盒少买2盒零散","type":"fill","stem":"A 超市牛奶：2.5 元/盒，58 元/箱（24 盒）；\nB 超市牛奶：2.6 元/盒，62 元/箱（24 盒）（买 1 箱送 2 盒）。\n王叔叔一共要买 30 盒牛奶，在哪家超市买便宜？一共要多少钱？","blanks":[{"label":"便宜的超市（填 A 或 B）","ans":["B","B超市"],"placeholder":"填 A 或 B","mode":"expr"},{"label":"最少总花费（元）","ans":["72.4","72.40"],"placeholder":"填数字","mode":"num"}],"exp":"• A 超市：1 箱（24 盒）+ 6 盒 = 58 + 6 × 2.5 = 58 + 15 = 73（元）。\n• B 超市：1 箱送 2 盒 = 26 盒，只需再买 30 - 26 = **4 盒**！62 + 4 × 2.6 = 62 + 10.4 = **72.4**（元）。\n72.4 < 73，所以 **B 超市** 便宜，一共 **72.4** 元。","tip":"口诀：B 超市买 1 箱实际到手 26 盒，零散只需要再买 4 盒（别错算成 6 盒）！"},{"id":"p4_15","src":"错题集4 · 第15题","unit":"u2","weak":"w_app","errTag":"看清两问顺序别答反","type":"fill","stem":"一台一级能效冰箱一天的耗电量是 0.54 千瓦时，一台三级能效冰箱一天的耗电量是 0.69 千瓦时，电费每千瓦时 0.5 元。\n（1）三级能效冰箱使用一个月（按 30 天计算）的电费是多少元？\n（2）一级能效冰箱使用一个月（按 30 天计算）的电费是多少元？","blanks":[{"label":"（1）三级能效月电费（元）","ans":["10.35"],"placeholder":"填数字","mode":"num"},{"label":"（2）一级能效月电费（元）","ans":["8.1","8.10"],"placeholder":"填数字","mode":"num"}],"exp":"（1）三级能效：0.69 × 30 × 0.5 = 0.69 × 15 = **10.35**（元）。\n（2）一级能效：0.54 × 30 × 0.5 = 0.54 × 15 = **8.1**（元）。","tip":"口诀：题干先说一级再说三级，问题却先问三级再问一级！读题先圈“三级/一级”！"},{"id":"p4_16","src":"错题集4 · 第16题","unit":"u2","weak":"w_fee","errTag":"超12t部分分段计费","type":"fill","stem":"某市自来水公司采取按月分段计费的方法收取水费：用水量在 12 t 以内每吨 2.5 元；超过 12 t 的部分，每吨 3.8 元。\n（1）小云家上个月的用水量为 11 t，应付水费多少钱？\n（2）小可家上个月的用水量为 17 t，应付水费多少钱？","blanks":[{"label":"（1）小云家水费（元）","ans":["27.5","27.50"],"placeholder":"填数字","mode":"num"},{"label":"（2）小可家水费（元）","ans":["49","49.0"],"placeholder":"填数字","mode":"num"}],"exp":"（1）11 t ≤ 12 t：11 × 2.5 = **27.5**（元）。\n（2）17 t 分两段：前 12 t = 12 × 2.5 = 30（元）；超出 17 - 12 = 5 t，5 × 3.8 = 19（元）；合计 30 + 19 = **49**（元）。","tip":"口诀：分段水费老规矩——“12 吨以内算一笔，超出 12 吨算一笔，再加起来”！"},{"id":"p4_17","src":"错题集4 · 第17题","unit":"u3","weak":"w_div_app","errTag":"装满用去尾、装完用进一","type":"fill","stem":"一袋红豆重 2.7 kg，如果把这些红豆分装在密封瓶里，每瓶可装 0.8 kg，可以装满几瓶？需要准备几个瓶子才能装完？","blanks":[{"label":"可以装满（瓶）","ans":["3"],"placeholder":"填整数","mode":"num"},{"label":"需准备瓶子（个）","ans":["4"],"placeholder":"填整数","mode":"num"}],"exp":"2.7 ÷ 0.8 = 3.375（瓶）。\n• 问“装满几瓶”用**去尾法**：**3** 瓶；\n• 问“需要准备几个瓶子才能装完”用**进一法**：3 + 1 = **4** 个。","tip":"口诀：装满看整份（去尾），装完不能剩（进一），一题双考最经典！"},{"id":"p4_18","src":"错题集4 · 第18题","unit":"u3","weak":"w_div_app","errTag":"钱数除不尽保留两位小数","type":"fill","stem":"妈妈用 32 元买了一袋 2.7 kg 的红豆，每千克红豆大约多少钱？（人民币结果保留两位小数）","blanks":[{"label":"每千克红豆约（元）","ans":["11.85"],"placeholder":"保留两位小数","mode":"num"}],"exp":"单价 = 总价 ÷ 数量 = 32 ÷ 2.7 = 11.85185… ≈ **11.85**（元）。","tip":"口诀：求单价用“钱 ÷ 重量”（别写反！），算钱除不尽默认保留两位小数到“分”。"},{"id":"p4_19","src":"错题集4 · 第19题","unit":"u3","weak":"w_div_app","errTag":"先合总钱再分别求单价","type":"fill","stem":"五（1）班有班费 24.2 元，同学们卖废品又得到 16.4 元。用这些钱正好可以买 7 本《少年科技》，也正好可以买 14 根跳绳。一本《少年科技》多少钱？一根跳绳多少钱？","blanks":[{"label":"一本《少年科技》（元）","ans":["5.8","5.80"],"placeholder":"填数字","mode":"num"},{"label":"一根跳绳（元）","ans":["2.9","2.90"],"placeholder":"填数字","mode":"num"}],"exp":"① 总班费：24.2 + 16.4 = 40.6（元）。\n② 一本《少年科技》：40.6 ÷ 7 = **5.8**（元）。\n③ 一根跳绳：40.6 ÷ 14 = **2.9**（元）（或直接 5.8 ÷ 2 = 2.9 元）。","tip":"口诀：先合并总钱 40.6 元；14 根是 7 本的 2 倍，所以跳绳单价恰好是书价的一半！"},{"id":"p4_20","src":"错题集4 · 第20题","unit":"u5","weak":"w_alg_rev","errTag":"和第5题同错：去括号漏乘","type":"choice","stem":"小马虎在计算 4(a + 5) 时漏写了括号，这样所得的结果比正确结果（　）。","options":["A. 少 20","B. 少 15","C. 多 5","D. 多 15"],"ans":1,"exp":"正确结果：4(a + 5) = 4a + 20；漏写括号变成 4a + 5，比正确结果少了 20 - 5 = **15**，即 **少 15**，选 B。","tip":"口诀：和错题集 4 第 5 题同一考点！漏括号少算了 (4 - 1) 个 5 = 15，这次一定彻底攻克！"}];</script>
+  <script>window.__MATH_DIAGS__ = {"p1_q02":"<svg viewBox=\"0 0 380 135\" class=\"q-svg\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"7\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L8,5 L0,9 z\" fill=\"#334155\"/></marker></defs>\n  <line x1=\"25\" y1=\"68\" x2=\"355\" y2=\"68\" stroke=\"#1e293b\" stroke-width=\"2.5\"/>\n  <line x1=\"25\" y1=\"60\" x2=\"25\" y2=\"76\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <line x1=\"125\" y1=\"45\" x2=\"125\" y2=\"85\" stroke=\"#475569\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\"/>\n  <line x1=\"215\" y1=\"45\" x2=\"215\" y2=\"85\" stroke=\"#475569\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\"/>\n  <line x1=\"355\" y1=\"60\" x2=\"355\" y2=\"76\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <rect x=\"125\" y=\"62\" width=\"90\" height=\"12\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/>\n  <path d=\"M25,52 Q25,40 120,40 Q215,40 215,52\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <text x=\"112\" y=\"33\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1d4ed8\">22</text>\n  <path d=\"M125,40 Q125,24 240,24 Q355,24 355,52\" fill=\"none\" stroke=\"#0d9488\" stroke-width=\"2\"/>\n  <text x=\"258\" y=\"20\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#0f766e\">36</text>\n  <line x1=\"130\" y1=\"88\" x2=\"210\" y2=\"88\" stroke=\"#dc2626\" stroke-width=\"1.8\" marker-start=\"url(#ar)\" marker-end=\"url(#ar)\"/>\n  <text x=\"170\" y=\"106\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"900\" font-style=\"italic\" fill=\"#dc2626\">x</text>\n  <path d=\"M25,92 Q25,112 190,112 Q355,112 355,92\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <text x=\"190\" y=\"130\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#1e293b\">总长 48</text>\n</svg>","p1_q05":"<div class=\"q-img-stack\"><img src=\"data:image/webp;base64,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\" alt=\"两本练习本和一支钢笔\" class=\"q-img\" /><img src=\"data:image/webp;base64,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\" alt=\"红球和绿球线段图\" class=\"q-img\" /></div>","p1_q06":"<svg viewBox=\"0 0 280 125\" class=\"q-svg\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"42\" y=\"18\" width=\"166\" height=\"72\" fill=\"#eff6ff\" stroke=\"#1e293b\" stroke-width=\"2.4\" rx=\"2\"/>\n  <text x=\"125\" y=\"112\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"#1e293b\"><tspan font-style=\"italic\">a</tspan> cm</text>\n  <text x=\"222\" y=\"59\" font-size=\"17\" font-weight=\"800\" fill=\"#1e293b\">3 cm</text>\n</svg>","p1_q08":"<img src=\"data:image/webp;base64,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\" alt=\"250g面粉平均分成8袋每袋zg\" class=\"q-img\" />","p1_q18":"<svg viewBox=\"0 0 400 185\" class=\"q-svg\" xmlns=\"http://www.w3.org/2000/svg\">\n  <g font-family=\"Menlo,Consolas,monospace\" font-size=\"19\" font-weight=\"800\" fill=\"#1e293b\">\n    <text x=\"68\" y=\"42\">1 . 2</text>\n    <text x=\"42\" y=\"68\">× 1 . 3</text>\n    <line x1=\"34\" y1=\"76\" x2=\"128\" y2=\"76\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n    <rect x=\"58\" y=\"83\" width=\"66\" height=\"28\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\" rx=\"4\"/>\n    <text x=\"72\" y=\"103\" fill=\"#b45309\">3  6</text>\n    <text x=\"132\" y=\"102\" font-size=\"18\" fill=\"#dc2626\">←</text>\n    <text x=\"50\" y=\"132\">1  2</text>\n    <line x1=\"34\" y1=\"140\" x2=\"128\" y2=\"140\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n    <text x=\"46\" y=\"164\">1 . 5  6</text>\n  </g>\n  <g transform=\"translate(185,12)\">\n    <text x=\"64\" y=\"16\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#1e293b\">1</text>\n    <text x=\"150\" y=\"16\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#1e293b\">0.2</text>\n    <text x=\"-14\" y=\"82\" text-anchor=\"end\" font-size=\"15\" font-weight=\"800\" fill=\"#1e293b\">1</text>\n    <text x=\"-10\" y=\"146\" text-anchor=\"end\" font-size=\"15\" font-weight=\"800\" fill=\"#1e293b\">0.3</text>\n    <rect x=\"0\" y=\"24\" width=\"128\" height=\"104\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n    <rect x=\"128\" y=\"24\" width=\"44\" height=\"104\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n    <rect x=\"0\" y=\"128\" width=\"128\" height=\"36\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n    <rect x=\"128\" y=\"128\" width=\"44\" height=\"36\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n    <text x=\"64\" y=\"82\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#334155\">①</text>\n    <text x=\"150\" y=\"82\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#334155\">②</text>\n    <text x=\"64\" y=\"152\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#334155\">③</text>\n    <text x=\"150\" y=\"152\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#334155\">④</text>\n  </g>\n</svg>","p2_q08":"<img src=\"data:image/webp;base64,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\" alt=\"左摞4个羽毛球高16.5cm，右摞6个高21.5cm\" class=\"q-img\" />","p2_q10":"<svg viewBox=\"0 0 400 165\" class=\"q-svg\" xmlns=\"http://www.w3.org/2000/svg\">\n  <polygon points=\"72,34 112,34 112,50 152,50 152,66 192,66 192,82 232,82 232,98 272,98 272,114 340,114 368,86 300,86 300,70 260,70 260,54 220,54 220,38 180,38 180,22 140,22 140,6 100,6\" fill=\"#fecaca\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <polyline points=\"72,114 72,34 112,34 112,50 152,50 152,66 192,66 192,82 232,82 232,98 272,98 272,114 340,114\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2.4\"/>\n  <line x1=\"72\" y1=\"114\" x2=\"272\" y2=\"114\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <line x1=\"56\" y1=\"34\" x2=\"56\" y2=\"114\" stroke=\"#2563eb\" stroke-width=\"1.8\"/>\n  <text x=\"50\" y=\"78\" text-anchor=\"end\" font-size=\"15\" font-weight=\"800\" fill=\"#1d4ed8\">0.8 m</text>\n  <line x1=\"72\" y1=\"130\" x2=\"272\" y2=\"130\" stroke=\"#0f766e\" stroke-width=\"1.8\"/>\n  <text x=\"172\" y=\"150\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#0f766e\">2.5 m</text>\n  <line x1=\"272\" y1=\"130\" x2=\"340\" y2=\"130\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <text x=\"306\" y=\"150\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#dc2626\">1 m</text>\n  <line x1=\"344\" y1=\"118\" x2=\"372\" y2=\"90\" stroke=\"#7c3aed\" stroke-width=\"2\"/>\n  <text x=\"364\" y=\"122\" font-size=\"14\" font-weight=\"800\" fill=\"#6d28d9\">宽 0.5 m</text>\n</svg>","p2_q11":"<svg viewBox=\"0 0 430 135\" class=\"q-svg\" xmlns=\"http://www.w3.org/2000/svg\">\n  <line x1=\"12\" y1=\"32\" x2=\"418\" y2=\"32\" stroke=\"#1e293b\" stroke-width=\"2.2\"/>\n  <line x1=\"12\" y1=\"100\" x2=\"418\" y2=\"100\" stroke=\"#1e293b\" stroke-width=\"2.2\"/>\n  <rect x=\"30\" y=\"32\" width=\"54\" height=\"68\" fill=\"#dbeafe\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <text x=\"57\" y=\"72\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"#1e3a8a\">①</text>\n  <text x=\"57\" y=\"120\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">4 cm</text>\n  <polygon points=\"106,32 134,32 156,100 128,100\" fill=\"#fef3c7\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <text x=\"131\" y=\"72\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"#92400e\">②</text>\n  <text x=\"142\" y=\"120\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">2 cm</text>\n  <polygon points=\"168,32 276,32 222,100\" fill=\"#dcfce7\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <text x=\"222\" y=\"64\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"#166534\">③</text>\n  <text x=\"222\" y=\"23\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">8 cm</text>\n  <polygon points=\"356,32 384,32 384,100 302,100\" fill=\"#fce7f3\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <text x=\"358\" y=\"76\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"#9d174d\">④</text>\n  <text x=\"370\" y=\"23\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">2 cm</text>\n  <text x=\"343\" y=\"120\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">6 cm</text>\n</svg>","p2_q15":"<svg viewBox=\"0 0 460 132\" class=\"q-svg\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- Fig 1 -->\n  <polygon points=\"16,96 106,96 80,26 42,26\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <line x1=\"42\" y1=\"26\" x2=\"42\" y2=\"96\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\"/>\n  <rect x=\"42\" y=\"88\" width=\"8\" height=\"8\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.4\"/>\n  <text x=\"48\" y=\"66\" font-size=\"13\" font-weight=\"800\" fill=\"#1d4ed8\">4 cm</text>\n  <text x=\"61\" y=\"114\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"800\" fill=\"#1e293b\">7 cm（图①）</text>\n  <text x=\"122\" y=\"64\" font-size=\"18\" font-weight=\"900\" fill=\"#64748b\">→</text>\n  <!-- Fig 2 -->\n  <polygon points=\"146,96 236,96 210,26 172,26\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <polygon points=\"172,26 210,26 223,61\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.6\"/>\n  <line x1=\"172\" y1=\"26\" x2=\"172\" y2=\"96\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/>\n  <circle cx=\"223\" cy=\"61\" r=\"3\" fill=\"#dc2626\"/>\n  <text x=\"200\" y=\"74\" font-size=\"12.5\" font-weight=\"800\" fill=\"#dc2626\">中点</text>\n  <text x=\"191\" y=\"114\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"800\" fill=\"#1e293b\">图②</text>\n  <text x=\"252\" y=\"64\" font-size=\"18\" font-weight=\"900\" fill=\"#64748b\">→</text>\n  <!-- Fig 3 -->\n  <polygon points=\"274,96 446,96 300,26\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <polygon points=\"364,96 446,96 373,61\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"1.8\"/>\n  <line x1=\"300\" y1=\"26\" x2=\"300\" y2=\"96\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/>\n  <line x1=\"364\" y1=\"103\" x2=\"446\" y2=\"103\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <text x=\"405\" y=\"120\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"900\" fill=\"#dc2626\">? cm（图③）</text>\n</svg>","p4_q06":"<svg viewBox=\"0 0 260 130\" class=\"q-svg\" xmlns=\"http://www.w3.org/2000/svg\">\n  <polygon points=\"85,18 175,18 215,65 175,112 85,112 45,65\" fill=\"#eef2ff\" stroke=\"#3730a3\" stroke-width=\"2.4\"/>\n  <line x1=\"85\" y1=\"18\" x2=\"175\" y2=\"112\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/>\n  <line x1=\"85\" y1=\"18\" x2=\"215\" y2=\"65\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/>\n  <line x1=\"85\" y1=\"18\" x2=\"85\" y2=\"112\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/>\n  <text x=\"130\" y=\"70\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"800\" fill=\"#3730a3\">六边形</text>\n</svg>","p4_q08":"<svg viewBox=\"0 0 380 165\" class=\"q-svg\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"30\" y=\"16\" width=\"270\" height=\"96\" fill=\"#bbf7d0\" stroke=\"#1e293b\" stroke-width=\"2.2\"/>\n  <polygon points=\"30,112 70,112 165,16 125,16\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <polygon points=\"260,112 300,112 205,16 165,16\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <text x=\"165\" y=\"78\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#166534\">草坪</text>\n  <line x1=\"312\" y1=\"16\" x2=\"312\" y2=\"112\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <text x=\"320\" y=\"68\" font-size=\"15\" font-weight=\"800\" fill=\"#1e293b\">20 m</text>\n  <line x1=\"70\" y1=\"124\" x2=\"260\" y2=\"124\" stroke=\"#166534\" stroke-width=\"1.8\"/>\n  <text x=\"165\" y=\"140\" text-anchor=\"middle\" font-size=\"14.5\" font-weight=\"800\" fill=\"#166534\">28 m</text>\n  <line x1=\"30\" y1=\"148\" x2=\"300\" y2=\"148\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <text x=\"165\" y=\"163\" text-anchor=\"middle\" font-size=\"14.5\" font-weight=\"800\" fill=\"#1e293b\">40 m</text>\n</svg>","p4_q09":"<svg viewBox=\"0 0 320 175\" class=\"q-svg\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- White triangle ABC: A(128,88), B(106,158), C(280,58) -->\n  <!-- Gray triangle: AB rotated CCW 117deg onto AC -->\n  <polygon points=\"128,88 214,72 52,20\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <polygon points=\"128,88 106,158 280,58\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.2\"/>\n  <path d=\"M119,116 A28,28 0 0,0 156,83\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"3 2\"/>\n  <text x=\"114\" y=\"88\" text-anchor=\"end\" font-size=\"16\" font-weight=\"900\" font-style=\"italic\" fill=\"#dc2626\">A</text>\n  <text x=\"95\" y=\"166\" font-size=\"16\" font-weight=\"800\" font-style=\"italic\" fill=\"#1e293b\">B</text>\n  <text x=\"286\" y=\"62\" font-size=\"16\" font-weight=\"800\" font-style=\"italic\" fill=\"#1e293b\">C</text>\n  <text x=\"118\" y=\"138\" font-size=\"14\" font-weight=\"800\" fill=\"#1d4ed8\">41°</text>\n  <text x=\"218\" y=\"88\" font-size=\"14\" font-weight=\"800\" fill=\"#1d4ed8\">22°</text>\n  <text x=\"94\" y=\"48\" font-size=\"12.5\" font-weight=\"800\" fill=\"#475569\">旋转后</text>\n</svg>"};</script>
+  <script>(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'math_5a_wrong_clinic_2026_v1';
+  const QS = window.__MATH_QS__ || [];
+  const DIAGS = window.__MATH_DIAGS__ || {};
+  const Q_MAP = {};
+  QS.forEach(q => { Q_MAP[q.id] = q; });
+
+  const SYLLABUS = [
+    { id: 'u1', title: '第一单元 · 观察简单组合体', icon: '🧊', weaks: [] },
+    {
+      id: 'u2', title: '第二单元 · 小数乘法', icon: '✖️',
+      weaks: [
+        { id: 'w_fee', name: '分段计费与省钱方案', hint: '电费/水费/停车/打车/买赠比价' },
+        { id: 'w_rule', name: '小数乘法算理与 0 陷阱', hint: '积与因数大小、a=0、分配律拆项' },
+        { id: 'w_app', name: '小数乘法倍比、平均数与单位换算', hint: '时分60进制、公顷10000、评委均分' }
+      ]
+    },
+    {
+      id: 'u3', title: '第三单元 · 小数除法', icon: '➗',
+      weaks: [
+        { id: 'w_div_app', name: '进一/去尾法、归一与逆向分段', hint: '装瓶/买书、叠羽毛球、水费逆推、10月31天' },
+        { id: 'w_div_rem', name: '商的规律、余数与循环小数近似值', hint: '乘除比大小、余数小数点、循环节、四舍五入' }
+      ]
+    },
+    {
+      id: 'u4', title: '第四单元 · 图形的运动', icon: '🔄',
+      weaks: [
+        { id: 'w_rot', name: '轴对称与图形旋转三要素', hint: '钟面75°坑、旋转中心与夹角、对称轴' }
+      ]
+    },
+    {
+      id: 'u5', title: '第五单元 · 用字母表示数和数量关系', icon: '🔤',
+      weaks: [
+        { id: 'w_alg_rev', name: '逆向倍比列式与漏括号陷阱', hint: '反求1倍量、3(x+6)漏括号、重叠线段' },
+        { id: 'w_alg_val', name: '字母简写、式子含义与代入求值', hint: '周长面积式、看图列式、身高公式' }
+      ]
+    },
+    {
+      id: 'u6', title: '第六单元 · 多边形的面积与密铺', icon: '📐',
+      weaks: [
+        { id: 'w_geo_trans', name: '等底等高转化与面积公式逆推', hint: '平行线间面积、求底高先×2、完全一样' },
+        { id: 'w_geo_comp', name: '组合图形平移割补与多边形内角和', hint: '草坪小路平移、台阶地毯、180°×(n-2)' }
+      ]
+    },
+    { id: 'u7', title: '第七单元 · 可能性', icon: '🎲', weaks: [] }
+  ];
+
+  const UNIT_META = {};
+  const WEAK_META = {};
+  SYLLABUS.forEach(u => {
+    UNIT_META[u.id] = u;
+    u.weaks.forEach(w => { WEAK_META[w.id] = { ...w, unit: u.id, unitTitle: u.title }; });
+  });
+
+  function loadStore() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const d = JSON.parse(raw);
+        return { streak: d.streak || {}, wrongCnt: d.wrongCnt || {} };
+      }
+    } catch (e) {}
+    return { streak: {}, wrongCnt: {} };
+  }
+  let store = loadStore();
+  function saveStore() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (e) {}
+  }
+  function getStatus(qid) {
+    const s = store.streak[qid] || 0;
+    return s >= 2 ? 2 : (s === 1 ? 1 : 0);
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function rich(s) {
+    return esc(s).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br/>');
+  }
+
+  function normExpr(raw, mode) {
+    let s = String(raw || '').trim();
+    s = s.replace(/\s+/g, '')
+         .replace(/（/g, '(').replace(/）/g, ')')
+         .replace(/＋/g, '+').replace(/－/g, '-').replace(/—/g, '-')
+         .replace(/\*/g, '×').replace(/\//g, '÷')
+         .replace(/＝/g, '=').replace(/。/g, '.');
+    // strip common trailing Chinese/English units for num mode
+    if (mode === 'num') {
+      s = s.replace(/(元|吨|t|km|千米|cm²|cm|m²|m|dm²|dm|kg|千克|g|克|小时|时|分|次|本|个|瓶|条|人|公顷|℃|°|度|亿个|棵|辆|平方米|厘米)$/i, '');
+      if (/^-?\d+(\.\d+)?$/.test(s)) {
+        const n = Number(s);
+        if (!Number.isNaN(n)) s = String(n);
+      }
+    } else {
+      s = s.replace(/(元|cm|m|小时|棵|辆|个)$/i, '');
+    }
+    return s;
+  }
+
+  function checkBlank(userRaw, acceptedList, mode) {
+    const u = normExpr(userRaw, mode);
+    if (!u) return false;
+    for (const a of acceptedList) {
+      const target = normExpr(a, mode);
+      if (u === target || u.toLowerCase() === target.toLowerCase()) return true;
+    }
+    return false;
+  }
+
+  // Soft feedback chime
+  let actx = null;
+  function beep(notes) {
+    try {
+      const C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return;
+      if (!actx) actx = new C();
+      if (actx.state === 'suspended') actx.resume();
+      const t0 = actx.currentTime;
+      notes.forEach(([f, st, d, ty]) => {
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = ty || 'sine';
+        o.frequency.setValueAtTime(f, t0 + st);
+        g.gain.setValueAtTime(0.001, t0 + st);
+        g.gain.exponentialRampToValueAtTime(0.09, t0 + st + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, t0 + st + d);
+        o.connect(g); g.connect(actx.destination);
+        o.start(t0 + st); o.stop(t0 + st + d + 0.02);
+      });
+    } catch (e) {}
+  }
+
+  function showView(id) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.getElementById('navDiag').classList.toggle('on', id === 'viewDiag');
+    document.getElementById('navBank').classList.toggle('on', id === 'viewBank');
+    if (id === 'viewDiag') renderDiag();
+    if (id === 'viewBank') renderBank();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  // --- 1. Diagnosis View ---
+  function renderDiag() {
+    let c0 = 0, c1 = 0, c2 = 0;
+    QS.forEach(q => {
+      const st = getStatus(q.id);
+      if (st === 0) c0++;
+      else if (st === 1) c1++;
+      else c2++;
+    });
+    document.getElementById('stTotal').textContent = QS.length;
+    document.getElementById('stTodo').textContent = c0;
+    document.getElementById('stMid').textContent = c1;
+    document.getElementById('stDone').textContent = c2;
+
+    // Rank weaknesses by remaining unmastered count (todo weighted 2, mid weighted 1)
+    const weakStats = Object.keys(WEAK_META).map(wid => {
+      const list = QS.filter(q => q.weak === wid);
+      const todo = list.filter(q => getStatus(q.id) === 0).length;
+      const mid = list.filter(q => getStatus(q.id) === 1).length;
+      const done = list.filter(q => getStatus(q.id) === 2).length;
+      return {
+        ...WEAK_META[wid],
+        total: list.length, todo, mid, done,
+        score: todo * 2 + mid
+      };
+    }).sort((a, b) => b.score - a.score || b.total - a.total);
+
+    const top3 = weakStats.slice(0, 3);
+    const tGrid = document.getElementById('top3Grid');
+    tGrid.innerHTML = top3.map((w, i) => `
+      <button type="button" class="top3-card" data-weak="${w.id}">
+        <span class="rank-badge">🔥 TOP ${i + 1} · 剩 ${w.todo + w.mid} 题未消灭</span>
+        <div class="top3-title">${esc(w.name)}</div>
+        <div class="top3-meta">${esc(w.unitTitle.split('·')[1].trim())} · 共 ${w.total} 题（已消灭 ${w.done}）</div>
+        <div style="font-size:12px; color:#64748b;">${esc(w.hint)}</div>
+      </button>`).join('');
+    tGrid.querySelectorAll('[data-weak]').forEach(b => {
+      b.addEventListener('click', () => startWeakSession(b.dataset.weak, 5));
+    });
+
+    // 7-Unit Syllabus Map
+    const sList = document.getElementById('syllabusList');
+    sList.innerHTML = SYLLABUS.map(u => {
+      const uqs = QS.filter(q => q.unit === u.id);
+      if (!uqs.length) {
+        return `
+          <div class="unit-block clean">
+            <div class="unit-head">
+              <div class="unit-title">${u.icon} ${esc(u.title)}</div>
+              <span class="unit-pill ok">🌟 0 错题 · 表现稳固</span>
+            </div>
+          </div>`;
+      }
+      const d = uqs.filter(q => getStatus(q.id) === 2).length;
+      const m = uqs.filter(q => getStatus(q.id) === 1).length;
+      const t = uqs.length - d - m;
+      const pOk = (d / uqs.length * 100).toFixed(1);
+      const pMid = (m / uqs.length * 100).toFixed(1);
+      const pTodo = (t / uqs.length * 100).toFixed(1);
+      return `
+        <div class="unit-block">
+          <div class="unit-head">
+            <div class="unit-title">${u.icon} ${esc(u.title)}</div>
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              <span class="unit-pill ${t > 0 ? 'hot' : 'ok'}">共 ${uqs.length} 题 · 已消灭 ${d}/${uqs.length}</span>
+              <button type="button" class="chip-btn" style="min-height:32px;padding:4px 12px;font-size:12.5px;" data-unit-go="${u.id}">🎯 刷本单元</button>
+            </div>
+          </div>
+          <div class="bar-track">
+            <div class="bar-ok" style="width:${pOk}%"></div>
+            <div class="bar-mid" style="width:${pMid}%"></div>
+            <div class="bar-todo" style="width:${pTodo}%"></div>
+          </div>
+          <div class="weak-grid">
+            ${u.weaks.map(w => {
+              const wqs = QS.filter(q => q.weak === w.id);
+              const wd = wqs.filter(q => getStatus(q.id) === 2).length;
+              return `
+                <button type="button" class="weak-item" data-weak-all="${w.id}">
+                  <div>
+                    <div class="weak-name">${esc(w.name)}</div>
+                    <div class="weak-sub">${wqs.length} 题 · 已消灭 ${wd}/${wqs.length} · ${esc(w.hint)}</div>
+                  </div>
+                  <span class="weak-go">专攻 →</span>
+                </button>`;
+            }).join('')}
+          </div>
+        </div>`;
+    }).join('');
+
+    sList.querySelectorAll('[data-unit-go]').forEach(b => {
+      b.addEventListener('click', () => startUnitSession(b.dataset.unitGo));
+    });
+    sList.querySelectorAll('[data-weak-all]').forEach(b => {
+      b.addEventListener('click', () => startWeakSession(b.dataset.weakAll, 99));
+    });
+  }
+
+  // --- 2. Practice Engine ---
+  let session = { title: '', sub: '', queue: [], idx: 0, results: {} };
+  let parentPeek = false;
+  let activeInput = null;
+
+  function sortPriority(list) {
+    return list.slice().sort((a, b) => {
+      const sa = getStatus(a.id), sb = getStatus(b.id);
+      if (sa !== sb) return sa - sb; // 0 (todo) first, then 1 (mid), then 2 (done)
+      return (store.wrongCnt[b.id] || 0) - (store.wrongCnt[a.id] || 0);
+    });
+  }
+
+  function startQuickSprint() {
+    const ordered = sortPriority(QS);
+    const pick = ordered.slice(0, 5);
+    launchSession('🔥 5 题短局专攻', '智能优先抽取最薄弱未消灭原题', pick);
+  }
+
+  function startWeakSession(wid, limit) {
+    const meta = WEAK_META[wid];
+    const pool = sortPriority(QS.filter(q => q.weak === wid));
+    const pick = pool.slice(0, limit || 99);
+    const tag = pick.length < pool.length ? `（先刷最急 ${pick.length} 题）` : `（共 ${pick.length} 题）`;
+    launchSession(`🎯 专项：${meta.name}`, `${meta.unitTitle} ${tag}`, pick);
+  }
+
+  function startUnitSession(uid) {
+    const meta = UNIT_META[uid];
+    const pick = sortPriority(QS.filter(q => q.unit === uid));
+    launchSession(`${meta.icon} ${meta.title}`, `按掌握优先级排列 · 共 ${pick.length} 道原题`, pick);
+  }
+
+  function startSingleQuestion(qid) {
+    const q = Q_MAP[qid];
+    if (!q) return;
+    const sameWeak = sortPriority(QS.filter(x => x.weak === q.weak && x.id !== qid));
+    launchSession(`📌 单题点刷：${q.src}`, `${WEAK_META[q.weak].name}（含本专项其余原题可顺手刷）`, [q, ...sameWeak]);
+  }
+
+  function launchSession(title, sub, queue) {
+    session = { title, sub, queue, idx: 0, results: {} };
+    document.getElementById('playTitle').textContent = title;
+    document.getElementById('playSub').textContent = sub;
+    document.getElementById('questionStage').style.display = 'block';
+    document.getElementById('sprintSummary').style.display = 'none';
+    showView('viewPlay');
+    renderCurrentQuestion();
+  }
+
+  function renderDots() {
+    const bar = document.getElementById('dotsBar');
+    bar.innerHTML = session.queue.map((q, i) => {
+      const r = session.results[i];
+      const cls = i === session.idx ? 'cur' : (r === true ? 'ok' : (r === false ? 'bad' : ''));
+      return `<button type="button" class="q-dot ${cls}" data-qi="${i}">${i + 1}</button>`;
+    }).join('');
+    bar.querySelectorAll('[data-qi]').forEach(b => {
+      b.addEventListener('click', () => {
+        session.idx = +b.dataset.qi;
+        renderCurrentQuestion();
+      });
+    });
+  }
+
+  function renderCurrentQuestion() {
+    renderDots();
+    const q = session.queue[session.idx];
+    const st = getStatus(q.id);
+    const stText = st === 2 ? '🟢 已消灭 (2/2)' : (st === 1 ? '🟡 待巩固 (1/2)' : '🔴 待攻克 (0/2)');
+
+    document.getElementById('qMeta').innerHTML = `
+      <span class="tag-pill">${esc(q.src)}</span>
+      <span class="tag-pill unit">${esc(UNIT_META[q.unit].title.split('·')[1].trim())} · ${esc(WEAK_META[q.weak].name)}</span>
+      <span class="tag-pill err">⚠️ ${esc(q.errTag)}</span>
+      <span class="tag-pill st-${st}">${stText}</span>`;
+
+    // stem supports controlled <table> tags inside original questions
+    document.getElementById('qStem').innerHTML = q.stem;
+
+    const diagBox = document.getElementById('qDiagram');
+    if (q.svg && DIAGS[q.svg]) {
+      diagBox.innerHTML = DIAGS[q.svg];
+      diagBox.style.display = 'block';
+    } else {
+      diagBox.innerHTML = '';
+      diagBox.style.display = 'none';
+    }
+
+    const area = document.getElementById('qInputArea');
+    const symBar = document.getElementById('symBar');
+    symBar.style.display = 'none';
+    activeInput = null;
+
+    if (q.type === 'choice') {
+      area.innerHTML = `<div class="opt-list">${q.options.map((op, i) =>
+        `<button type="button" class="opt-btn" data-opt="${i}">${esc(op)}</button>`
+      ).join('')}</div>`;
+      area.querySelectorAll('.opt-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          area.querySelectorAll('.opt-btn').forEach(x => x.classList.remove('picked'));
+          b.classList.add('picked');
+        });
+      });
+    } else if (q.type === 'judge') {
+      area.innerHTML = `
+        <div class="judge-row">
+          <button type="button" class="opt-btn" style="text-align:center;font-size:18px;" data-jd="true">✓ 正确</button>
+          <button type="button" class="opt-btn" style="text-align:center;font-size:18px;" data-jd="false">✗ 错误</button>
+        </div>`;
+      area.querySelectorAll('[data-jd]').forEach(b => {
+        b.addEventListener('click', () => {
+          area.querySelectorAll('[data-jd]').forEach(x => x.classList.remove('picked'));
+          b.classList.add('picked');
+        });
+      });
+    } else if (q.type === 'compare') {
+      area.innerHTML = `<div class="cmp-list">${q.items.map((it, i) => `
+        <div class="cmp-row" data-cr="${i}">
+          <span>（${i + 1}） ${esc(it.exprL)} ○ ${esc(it.exprR)}</span>
+          <div class="cmp-btns">
+            <button type="button" class="cmp-btn" data-ci="${i}" data-cv=">">&gt;</button>
+            <button type="button" class="cmp-btn" data-ci="${i}" data-cv="=">=</button>
+            <button type="button" class="cmp-btn" data-ci="${i}" data-cv="<">&lt;</button>
+          </div>
+        </div>`).join('')}</div>`;
+      area.querySelectorAll('.cmp-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          const ci = b.dataset.ci;
+          area.querySelectorAll(`.cmp-btn[data-ci="${ci}"]`).forEach(x => x.classList.remove('picked'));
+          b.classList.add('picked');
+        });
+      });
+    } else if (q.type === 'fill') {
+      const hasExpr = q.blanks.some(bl => bl.mode === 'expr');
+      area.innerHTML = `<div class="fill-list">${q.blanks.map((bl, i) => `
+        <div class="fill-row">
+          <span class="fill-lbl">${esc(bl.label)}</span>
+          <input type="text" class="fill-inp" data-bi="${i}" placeholder="${esc(bl.placeholder || '请填写')}"
+            inputmode="${bl.mode === 'num' ? 'decimal' : 'text'}"
+            autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+        </div>`).join('')}</div>`;
+      const inps = area.querySelectorAll('.fill-inp');
+      inps.forEach(inp => {
+        inp.addEventListener('focus', () => { activeInput = inp; });
+        inp.addEventListener('keydown', e => {
+          if (e.key === 'Enter') { e.preventDefault(); gradeCurrent(); }
+        });
+      });
+      if (inps.length) activeInput = inps[0];
+      if (hasExpr) {
+        const syms = ['+', '-', '×', '÷', '(', ')', '=', 'a', 'b', 'x', 'y', 'm', 'n', 's', 'v', 'z', 'A', 'B'];
+        symBar.innerHTML = `<span style="font-size:12px;font-weight:800;color:var(--muted);">点选符号：</span>` +
+          syms.map(s => `<button type="button" class="sym-btn" data-sym="${esc(s)}">${esc(s)}</button>`).join('');
+        symBar.style.display = 'flex';
+        symBar.querySelectorAll('.sym-btn').forEach(sb => {
+          sb.addEventListener('click', () => {
+            if (!activeInput) return;
+            const pos = activeInput.selectionStart ?? activeInput.value.length;
+            const v = activeInput.value;
+            activeInput.value = v.slice(0, pos) + sb.dataset.sym + v.slice(pos);
+            activeInput.focus();
+            activeInput.setSelectionRange(pos + sb.dataset.sym.length, pos + sb.dataset.sym.length);
+          });
+        });
+      }
+    }
+
+    const fb = document.getElementById('fbBox');
+    fb.className = 'fb-box';
+    fb.innerHTML = '';
+    document.getElementById('btnMasterNow').style.display = 'none';
+    document.getElementById('btnPrevQ').disabled = session.idx === 0;
+    document.getElementById('btnNextQ').textContent =
+      session.idx === session.queue.length - 1 ? '🏁 完成本局' : '下一题 →';
+
+    if (parentPeek) showParentSolution(q);
+  }
+
+  function formatCorrectAnswer(q) {
+    if (q.type === 'choice') return q.options[q.ans];
+    if (q.type === 'judge') return q.ans ? '✓ 正确' : '✗ 错误';
+    if (q.type === 'compare') return q.items.map((it, i) => `(${i + 1}) ${it.ans}`).join(' ， ');
+    return q.blanks.map(bl => `${bl.label}：${bl.ans[0]}`).join(' ； ');
+  }
+
+  function showParentSolution(q) {
+    const fb = document.getElementById('fbBox');
+    fb.className = 'fb-box show ok';
+    fb.innerHTML = `
+      <div><strong>👀 家长参考答案：</strong>${esc(formatCorrectAnswer(q))}</div>
+      <div style="margin-top:6px;">${rich(q.exp)}</div>
+      <div class="tip-strip">💡 ${esc(q.tip)}</div>`;
+  }
+
+  function gradeCurrent() {
+    const q = session.queue[session.idx];
+    const area = document.getElementById('qInputArea');
+    let isOk = false;
+
+    if (q.type === 'choice') {
+      const picked = area.querySelector('.opt-btn.picked');
+      if (!picked) { alert('请先点选一个选项！'); return; }
+      const pIdx = +picked.dataset.opt;
+      isOk = pIdx === q.ans;
+      area.querySelectorAll('.opt-btn').forEach((b, i) => {
+        b.classList.remove('ok', 'bad');
+        if (i === q.ans) b.classList.add('ok');
+        else if (i === pIdx && !isOk) b.classList.add('bad');
+      });
+    } else if (q.type === 'judge') {
+      const picked = area.querySelector('[data-jd].picked');
+      if (!picked) { alert('请先点选「正确」或「错误」！'); return; }
+      const val = picked.dataset.jd === 'true';
+      isOk = val === q.ans;
+      area.querySelectorAll('[data-jd]').forEach(b => {
+        b.classList.remove('ok', 'bad');
+        const bv = b.dataset.jd === 'true';
+        if (bv === q.ans) b.classList.add('ok');
+        else if (bv === val && !isOk) b.classList.add('bad');
+      });
+    } else if (q.type === 'compare') {
+      let allPicked = true;
+      isOk = true;
+      q.items.forEach((it, i) => {
+        const p = area.querySelector(`.cmp-btn[data-ci="${i}"].picked`);
+        if (!p) allPicked = false;
+      });
+      if (!allPicked) { alert('请把 4 道比大小全部点选完整！'); return; }
+      q.items.forEach((it, i) => {
+        const p = area.querySelector(`.cmp-btn[data-ci="${i}"].picked`);
+        const okRow = p.dataset.cv === it.ans;
+        if (!okRow) isOk = false;
+        area.querySelectorAll(`.cmp-btn[data-ci="${i}"]`).forEach(b => {
+          b.classList.remove('ok', 'bad');
+          if (b.dataset.cv === it.ans) b.classList.add('ok');
+          else if (b === p && !okRow) b.classList.add('bad');
+        });
+      });
+    } else if (q.type === 'fill') {
+      const inps = Array.from(area.querySelectorAll('.fill-inp'));
+      if (inps.every(x => !x.value.trim())) { alert('请先填写答案再提交！'); return; }
+      isOk = true;
+      inps.forEach((inp, i) => {
+        const bl = q.blanks[i];
+        const okBlank = checkBlank(inp.value, bl.ans, bl.mode);
+        inp.classList.remove('ok', 'bad');
+        inp.classList.add(okBlank ? 'ok' : 'bad');
+        if (!okBlank) isOk = false;
+      });
+    }
+
+    const firstTry = session.results[session.idx] === undefined;
+    session.results[session.idx] = isOk;
+
+    if (isOk) {
+      if (firstTry) {
+        store.streak[q.id] = Math.min(2, (store.streak[q.id] || 0) + 1);
+        saveStore();
+      }
+      beep([[587, 0, 0.08], [784, 0.08, 0.14]]);
+    } else {
+      store.streak[q.id] = 0;
+      store.wrongCnt[q.id] = (store.wrongCnt[q.id] || 0) + 1;
+      saveStore();
+      beep([[280, 0, 0.12, 'triangle'], [220, 0.1, 0.16, 'triangle']]);
+    }
+
+    const st = getStatus(q.id);
+    const fb = document.getElementById('fbBox');
+    fb.className = 'fb-box show ' + (isOk ? 'ok' : 'bad');
+    const stNote = isOk
+      ? (st >= 2 ? '🎉 累计独立做对 2 次，这道错题正式「🟢 已消灭」啦！' : '👍 做对 1 次，升级为「🟡 待巩固」，下次再对 1 次就彻底消灭！')
+      : `💡 正确答案：<strong>${esc(formatCorrectAnswer(q))}</strong>（本题已保留在「🔴 待攻克」，看懂解析后可以改完再试）`;
+
+    fb.innerHTML = `
+      <div><strong>${isOk ? '✅ 回答正确！' : '❌ 差一点，抓住这个坑！'}</strong> ${stNote}</div>
+      <div style="margin-top:8px;">${rich(q.exp)}</div>
+      <div class="tip-strip">💡 ${esc(q.tip)}</div>`;
+
+    if (st < 2 && isOk) {
+      document.getElementById('btnMasterNow').style.display = 'inline-flex';
+    }
+    renderDots();
+    // Update status badge on meta row
+    const metaSt = document.querySelector('#qMeta .tag-pill:last-child');
+    if (metaSt) {
+      metaSt.className = `tag-pill st-${st}`;
+      metaSt.textContent = st === 2 ? '🟢 已消灭 (2/2)' : (st === 1 ? '🟡 待巩固 (1/2)' : '🔴 待攻克 (0/2)');
+    }
+  }
+
+  function finishSprint() {
+    const total = session.queue.length;
+    const right = Object.values(session.results).filter(v => v === true).length;
+    document.getElementById('questionStage').style.display = 'none';
+    document.getElementById('sprintSummary').style.display = 'block';
+    document.getElementById('sumTitle').textContent = `本局完成！做对 ${right} / ${total} 题`;
+    document.getElementById('sumText').textContent =
+      right === total
+        ? '太厉害了！全部一次过关，薄弱点进度又前进了一大步！'
+        : '错题就是涨分的台阶！把没做对的避坑口诀记牢，下轮就能彻底消灭它！';
+    beep([[523, 0, 0.09], [659, 0.08, 0.09], [784, 0.16, 0.14], [1046, 0.25, 0.22]]);
+  }
+
+  // --- 3. Full Bank & Parent View ---
+  let bankStatus = 'ALL';
+  let bankUnit = 'ALL';
+
+  function renderBank() {
+    const sOpts = [
+      ['ALL', `全部 (${QS.length})`],
+      ['0', `🔴 待攻克 (${QS.filter(q => getStatus(q.id) === 0).length})`],
+      ['1', `🟡 待巩固 (${QS.filter(q => getStatus(q.id) === 1).length})`],
+      ['2', `🟢 已消灭 (${QS.filter(q => getStatus(q.id) === 2).length})`]
+    ];
+    const sf = document.getElementById('bankStatusFilter');
+    sf.innerHTML = sOpts.map(([k, l]) =>
+      `<button type="button" class="flt-btn ${bankStatus === k ? 'active' : ''}" data-sf="${k}">${l}</button>`
+    ).join('');
+    sf.querySelectorAll('[data-sf]').forEach(b => {
+      b.addEventListener('click', () => { bankStatus = b.dataset.sf; renderBank(); });
+    });
+
+    const uOpts = [['ALL', '全册单元']].concat(
+      SYLLABUS.filter(u => QS.some(q => q.unit === u.id))
+              .map(u => [u.id, u.title.split('·')[1].trim()])
+    );
+    const uf = document.getElementById('bankUnitFilter');
+    uf.innerHTML = uOpts.map(([k, l]) =>
+      `<button type="button" class="flt-btn ${bankUnit === k ? 'active' : ''}" data-uf="${k}">${l}</button>`
+    ).join('');
+    uf.querySelectorAll('[data-uf]').forEach(b => {
+      b.addEventListener('click', () => { bankUnit = b.dataset.uf; renderBank(); });
+    });
+
+    const filtered = QS.filter(q => {
+      if (bankStatus !== 'ALL' && String(getStatus(q.id)) !== bankStatus) return false;
+      if (bankUnit !== 'ALL' && q.unit !== bankUnit) return false;
+      return true;
+    });
+
+    const bl = document.getElementById('bankList');
+    if (!filtered.length) {
+      bl.innerHTML = `<div style="text-align:center;padding:24px;color:var(--muted);font-weight:800;">当前筛选条件下暂无题目</div>`;
+      return;
+    }
+    bl.innerHTML = filtered.map(q => {
+      const st = getStatus(q.id);
+      const stTag = st === 2 ? '🟢 已消灭' : (st === 1 ? '🟡 待巩固' : '🔴 待攻克');
+      const plain = q.stem.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      const shortStem = plain.length > 54 ? plain.slice(0, 54) + '…' : plain;
+      return `
+        <button type="button" class="bank-item" data-qid="${q.id}">
+          <div>
+            <div class="bank-stem">${esc(q.src)} · ${esc(shortStem)}</div>
+            <div class="bank-sub">${esc(UNIT_META[q.unit].title.split('·')[1].trim())} · ${esc(WEAK_META[q.weak].name)} · ⚠️ ${esc(q.errTag)}</div>
+          </div>
+          <span class="tag-pill st-${st}" style="flex-shrink:0;">${stTag}</span>
+        </button>`;
+    }).join('');
+    bl.querySelectorAll('[data-qid]').forEach(b => {
+      b.addEventListener('click', () => startSingleQuestion(b.dataset.qid));
+    });
+  }
+
+  // --- Wire Events ---
+  document.getElementById('btnBrand').addEventListener('click', () => showView('viewDiag'));
+  document.getElementById('navDiag').addEventListener('click', () => showView('viewDiag'));
+  document.getElementById('navBank').addEventListener('click', () => showView('viewBank'));
+  document.getElementById('btnQuickSprint').addEventListener('click', startQuickSprint);
+  document.getElementById('btnMoreSprint').addEventListener('click', startQuickSprint);
+  document.getElementById('btnPlayBack').addEventListener('click', () => showView('viewDiag'));
+  document.getElementById('btnSumBack').addEventListener('click', () => showView('viewDiag'));
+
+  document.getElementById('btnSubmit').addEventListener('click', gradeCurrent);
+  document.getElementById('btnPrevQ').addEventListener('click', () => {
+    if (session.idx > 0) { session.idx--; renderCurrentQuestion(); }
+  });
+  document.getElementById('btnNextQ').addEventListener('click', () => {
+    if (session.idx + 1 < session.queue.length) {
+      session.idx++;
+      renderCurrentQuestion();
+    } else {
+      finishSprint();
+    }
+  });
+  document.getElementById('btnMasterNow').addEventListener('click', () => {
+    const q = session.queue[session.idx];
+    store.streak[q.id] = 2;
+    saveStore();
+    document.getElementById('btnMasterNow').style.display = 'none';
+    const metaSt = document.querySelector('#qMeta .tag-pill:last-child');
+    if (metaSt) { metaSt.className = 'tag-pill st-2'; metaSt.textContent = '🟢 已消灭 (2/2)'; }
+    beep([[659, 0, 0.08], [880, 0.08, 0.14]]);
+  });
+  document.getElementById('btnParentPeek').addEventListener('click', () => {
+    parentPeek = !parentPeek;
+    const btn = document.getElementById('btnParentPeek');
+    btn.textContent = parentPeek ? '👀 家长看答案：开' : '👀 家长看答案：关';
+    btn.classList.toggle('on', parentPeek);
+    if (parentPeek && session.queue[session.idx]) showParentSolution(session.queue[session.idx]);
+  });
+
+  document.getElementById('btnExport').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '五上数学错题诊断进度.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+  document.getElementById('btnImport').addEventListener('click', () => document.getElementById('fileImport').click());
+  document.getElementById('fileImport').addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const d = JSON.parse(String(r.result || '{}'));
+        store.streak = Object.assign({}, store.streak, d.streak || {});
+        store.wrongCnt = Object.assign({}, store.wrongCnt, d.wrongCnt || {});
+        saveStore();
+        renderBank();
+        alert('数学错题进度已恢复！');
+      } catch (err) { alert('文件格式不对'); }
+      e.target.value = '';
+    };
+    r.readAsText(f, 'utf-8');
+  });
+  document.getElementById('btnReset').addEventListener('click', () => {
+    if (confirm('确定重置全部 73 道数学错题的消灭进度吗？')) {
+      store = { streak: {}, wrongCnt: {} };
+      saveStore();
+      renderBank();
+    }
+  });
+
+  renderDiag();
+})();
+</script>
+  <script>
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
